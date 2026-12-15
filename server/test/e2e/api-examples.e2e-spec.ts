@@ -78,7 +78,7 @@ class Recorder {
       ops: [{ opId: crypto.randomUUID(), type, payload }],
     });
     expect(res.status).toBe(200);
-    return res.body.results[0] as { status: string; error?: string };
+    return res.body.results[0] as { status: string; error?: string; version: number };
   }
 }
 
@@ -140,7 +140,7 @@ describe('API examples', () => {
       mealTypeIds: [types.Breakfast, types.Lunch, types.Dinner],
       qty: 0,
     });
-    await rec.op('ops-SetDefault', 'No breakfast by default', sajib, messId, 'SetDefault', { memberId: sajibId, mealTypeId: types.Breakfast, qty: 0 });
+    const beforeMoney = await rec.op('ops-SetDefault', 'No breakfast by default', sajib, messId, 'SetDefault', { memberId: sajibId, mealTypeId: types.Breakfast, qty: 0 });
     const bazar = { id: 'c0a8f3e2-1d4b-4e6a-8c7f-2b9d0e1f3a45', day: D(9), kind: 'BAZAR', amount: 245050, title: 'Bazar', note: 'Fish, rice, oil', paidByMemberId: null, chargedMemberId: null };
     await rec.op('ops-AddCost', "Add a bazar paid from the fund (counts at once: it's the Manager)", karim, messId, 'AddCost', bazar);
     await rec.op('ops-EditCost', 'Fix the amount', karim, messId, 'EditCost', { ...bazar, amount: 254050 });
@@ -173,7 +173,7 @@ describe('API examples', () => {
       sort: 3,
       active: false,
     });
-    await rec.op('ops-EditMessSettings', 'Mess name, shared cost split, month start day', karim, messId, 'EditMessSettings', {
+    const settings = await rec.op('ops-EditMessSettings', 'Mess name, shared cost split, month start day', karim, messId, 'EditMessSettings', {
       name: 'Green Mess',
       sharedSplit: 'BY_DAYS',
       monthStartDay: 1,
@@ -204,6 +204,14 @@ describe('API examples', () => {
     await rec.call('error-forbidden', 'Errors: your role does not allow it', rahim, 'POST', `/v1/messes/${messId}/members/${karimId}/role`, { role: 'MEMBER' });
     await rec.call('error-unauthorized', 'Errors: no or expired session', null, 'GET', '/v1/me');
     await rec.call('error-invalid', 'Errors: a bad request body', rahim, 'POST', '/v1/messes', { name: '' });
+    // Every kind of row a phone copies (but month results, which come with month close): the
+    // changes from the money ops to the settings op, as one page.
+    const upTo = settings.version;
+    const rows = Object.values((await karim.syncAll(messId, beforeMoney.version)).rows).flat();
+    const limit = rows.filter((r) => r.version <= upTo).length;
+    await rec.call('sync-since-money', 'Costs, deposits, duties, a meal type and the settings, in one page', karim, 'GET', `/v1/messes/${messId}/sync?since=${beforeMoney.version}&limit=${limit}`);
+    const end = await karim.syncAll(messId);
+    await rec.call('sync-wait', 'Nothing new: with wait=N the server holds the answer up to N seconds (max 25) for a change', karim, 'GET', `/v1/messes/${messId}/sync?since=${end.next}&wait=1`);
     await rec.call('auth-logout', 'Sign out this phone', karim, 'POST', '/v1/auth/logout');
     await rec.call('me-delete', 'Delete my account', rahim, 'DELETE', '/v1/me');
   });

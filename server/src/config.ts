@@ -8,10 +8,23 @@ const flag = z
   .default('false')
   .transform((v) => v === 'true' || v === '1');
 
+/**
+ * The host port of docker-compose.dev.yml's PostgreSQL. Not 5432 or 5433, which other projects'
+ * databases on the same computer often use already.
+ */
+export const DEV_PG_PORT = 5434;
+
+/** A database on docker-compose.dev.yml's PostgreSQL (the e2e tests use mealbook_test). */
+export function devDatabaseUrl(port: number = DEV_PG_PORT, database = 'mealbook'): string {
+  return `postgres://mealbook@localhost:${port}/${database}`;
+}
+
 const EnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
   DATABASE_URL: z.string().min(1).optional(),
+  /** Without DATABASE_URL: the port of docker-compose.dev.yml's PostgreSQL, if you moved it off 5434. */
+  MEALBOOK_PG_PORT: z.coerce.number().int().min(1).max(65535).default(DEV_PG_PORT),
   /** The OAuth "Web application" client ID; Google ID tokens must be made for it. */
   GOOGLE_WEB_CLIENT_ID: z.string().optional(),
   /** Accept "dev:<sub>:<email>:<name>" as an ID token. Never in production. */
@@ -26,8 +39,6 @@ const EnvSchema = z.object({
   RATE_LIMIT_AUTH: z.coerce.number().int().min(1).default(10),
   RATE_LIMIT_OPS: z.coerce.number().int().min(1).default(120),
 });
-
-export const DEV_DATABASE_URL = 'postgres://mealbook@localhost:5434/mealbook';
 
 export class Config {
   readonly nodeEnv!: 'development' | 'production' | 'test';
@@ -59,7 +70,7 @@ export class Config {
     return new Config({
       nodeEnv: e.NODE_ENV,
       port: e.PORT,
-      databaseUrl: e.DATABASE_URL ?? DEV_DATABASE_URL,
+      databaseUrl: e.DATABASE_URL ?? devDatabaseUrl(e.MEALBOOK_PG_PORT),
       googleWebClientId: e.GOOGLE_WEB_CLIENT_ID?.trim() || null,
       devLogin: e.DEV_LOGIN,
       lockJob: e.LOCK_JOB,

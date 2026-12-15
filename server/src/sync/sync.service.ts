@@ -4,6 +4,7 @@ import type { PgColumn, PgTable } from 'drizzle-orm/pg-core';
 import { Clock } from '../common/clock.js';
 import type { Db } from '../db/db.js';
 import { InjectDb } from '../db/db.module.js';
+import { messEvents } from '../db/mess-events.js';
 import {
   activity,
   costs,
@@ -20,6 +21,8 @@ import {
 } from '../db/schema.js';
 
 export const SYNC_PAGE_MAX = 2000;
+/** The longest a sync request may wait for a change, in seconds (below every proxy's timeout). */
+export const SYNC_WAIT_MAX = 25;
 
 type Synced = PgTable & { version: PgColumn };
 
@@ -71,7 +74,49 @@ export class SyncService {
     private readonly clock: Clock,
   ) {}
 
-  async pull(messId: string, since: number, limit: number): Promise<SyncPage> {
+  /**
+   * With `waitSeconds` > 0 and nothing new, waits until the mess changes (or the time is up,
+   * or the phone goes away), then reads again: a "long poll". The wait holds no database
+   * connection and no transaction.
+   */
+  async pull(messId: string, since: number, limit: number, waitSeconds = 0, signal?: AbortSignal): Promise<SyncPage> {
+    if (waitSeconds <= 0) return this.read(messId, since, limit);
+    const deadline = Date.now() + waitSeconds * 1000;
+    let woke = false;
+    let wake: (() => void) | null = null;
+    const poke = (): void => {
+      woke = true;
+      wake?.();
+    };
+    // Listen before reading, so a write that commits during a read still wakes us.
+    const stop = messEvents.listen(messId, poke);
+    signal?.addEventListener('abort', poke);
+    let timer: NodeJS.Timeout | undefined;
+    try {
+      for (;;) {
+        woke = false;
+        const page = await this.read(messId, since, limit);
+        const left = deadline - Date.now();
+        // Something new, or the phone hung up, or time is up.
+        if (page.next !== since || signal?.aborted || left <= 0) return page;
+        // A write that changed nothing phones copy (an invite, say) wakes us too: wait again.
+        if (!woke) {
+          await new Promise<void>((resolve) => {
+            wake = resolve;
+            timer = setTimeout(resolve, left);
+          });
+          wake = null;
+          clearTimeout(timer);
+        }
+      }
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', poke);
+      stop();
+    }
+  }
+
+  private read(messId: string, since: number, limit: number): Promise<SyncPage> {
     return this.db.transaction(
       async (tx) => {
         const found: { table: string; row: Record<string, unknown> & { version: number } }[] = [];

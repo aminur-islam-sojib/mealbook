@@ -4,6 +4,7 @@ import type { PgTransaction } from 'drizzle-orm/pg-core';
 import type { NodePgQueryResultHKT } from 'drizzle-orm/node-postgres';
 import type { ExtractTablesWithRelations } from 'drizzle-orm';
 import pg from 'pg';
+import { messEvents } from './mess-events.js';
 import * as schema from './schema.js';
 
 export type Schema = typeof schema;
@@ -31,12 +32,16 @@ export const NEXT_VERSION = sql<number>`nextval('version_seq')`;
  * Runs `fn` in a transaction that holds this mess's lock. Every write to a mess goes through
  * here, so writes to one mess happen one at a time and their versions are given out in the
  * order they commit. That is what lets sync say "everything up to version N" safely.
+ * After the commit it signals the mess's waiting sync requests (mess-events.ts).
  */
-export function inMessTx<T>(db: Db, messId: string, fn: (tx: Tx) => Promise<T>): Promise<T> {
-  return db.transaction(async (tx) => {
+export async function inMessTx<T>(db: Db, messId: string, fn: (tx: Tx) => Promise<T>): Promise<T> {
+  const result = await db.transaction(async (tx) => {
     await lockMess(tx, messId);
     return fn(tx);
   });
+  // Committed: wake the phones waiting for this mess's changes.
+  messEvents.changed(messId);
+  return result;
 }
 
 export async function lockMess(tx: Tx, messId: string): Promise<void> {
