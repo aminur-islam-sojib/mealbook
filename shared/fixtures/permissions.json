@@ -1,0 +1,111 @@
+{
+  "description": "Who may do what (PRD section 8). Both Permissions.kt and permissions.ts must give exactly this table.",
+  "roles": [
+    "OWNER",
+    "MANAGER",
+    "MEMBER"
+  ],
+  "actions": {
+    "DELETE_MESS": [
+      "OWNER"
+    ],
+    "TRANSFER_OWNERSHIP": [
+      "OWNER"
+    ],
+    "SET_ROLE": [
+      "OWNER"
+    ],
+    "REMOVE_MEMBER": [
+      "OWNER"
+    ],
+    "REOPEN_MONTH": [
+      "OWNER"
+    ],
+    "INVITE": [
+      "OWNER",
+      "MANAGER"
+    ],
+    "ADD_MEMBER_WITHOUT_APP": [
+      "OWNER",
+      "MANAGER"
+    ],
+    "RENAME_MEMBER": [
+      "OWNER",
+      "MANAGER"
+    ],
+    "EDIT_SETTINGS": [
+      "OWNER",
+      "MANAGER"
+    ],
+    "EDIT_MEAL_TYPES": [
+      "OWNER",
+      "MANAGER"
+    ],
+    "SET_ANY_MEAL": [
+      "OWNER",
+      "MANAGER"
+    ],
+    "SET_MEAL_AFTER_CUTOFF": [
+      "OWNER",
+      "MANAGER"
+    ],
+    "ADD_COST": [
+      "OWNER",
+      "MANAGER"
+    ],
+    "ADD_DEPOSIT": [
+      "OWNER",
+      "MANAGER"
+    ],
+    "APPROVE": [
+      "OWNER",
+      "MANAGER"
+    ],
+    "EDIT_ANY_ENTRY": [
+      "OWNER",
+      "MANAGER"
+    ],
+    "SET_DUTY": [
+      "OWNER",
+      "MANAGER"
+    ],
+    "CLOSE_MONTH": [
+      "OWNER",
+      "MANAGER"
+    ],
+    "SET_OWN_MEAL": [
+      "OWNER",
+      "MANAGER",
+      "MEMBER"
+    ],
+    "SET_OWN_DEFAULT": [
+      "OWNER",
+      "MANAGER",
+      "MEMBER"
+    ],
+    "SUBMIT_COST": [
+      "OWNER",
+      "MANAGER",
+      "MEMBER"
+    ],
+    "SUBMIT_DEPOSIT": [
+      "OWNER",
+      "MANAGER",
+      "MEMBER"
+    ],
+    "EDIT_OWN_PENDING": [
+      "OWNER",
+      "MANAGER",
+      "MEMBER"
+    ],
+    "VIEW": [
+      "OWNER",
+      "MANAGER",
+      "MEMBER"
+    ],
+    "LEAVE_MESS": [
+      "MANAGER",
+      "MEMBER"
+    ]
+  }
+}

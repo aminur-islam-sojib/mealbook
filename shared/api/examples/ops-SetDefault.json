@@ -1,0 +1,35 @@
+{
+  "title": "No breakfast by default",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/ops",
+    "headers": {
+      "Authorization": "Bearer example-session-token-sajib"
+    },
+    "body": {
+      "ops": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000013",
+          "type": "SetDefault",
+          "payload": {
+            "memberId": "00000000-0000-4000-8000-000000000008",
+            "mealTypeId": "00000000-0000-4000-8000-000000000011",
+            "qty": 0
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "results": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000013",
+          "status": "ok",
+          "version": 47
+        }
+      ]
+    }
+  }
+}

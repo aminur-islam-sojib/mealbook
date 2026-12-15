@@ -1,0 +1,34 @@
+{
+  "title": "Reject a member's deposit",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/ops",
+    "headers": {
+      "Authorization": "Bearer example-session-token-karim"
+    },
+    "body": {
+      "ops": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000026",
+          "type": "Reject",
+          "payload": {
+            "entity": "DEPOSIT",
+            "id": "00000000-0000-4000-8000-000000000027"
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "results": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000026",
+          "status": "ok",
+          "version": 71
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "name": "04-join-leave-by-days",
+  "description": "Shared costs by days present: full month (31), joined on the 16th (16), left on the 10th (10), joins next month (0) but carries money in",
+  "input": {
+    "period": {
+      "startDay": 20788,
+      "endDay": 20818
+    },
+    "sharedSplit": "BY_DAYS",
+    "members": [
+      {
+        "id": "m1",
+        "name": "Faruk",
+        "joinedDay": 20697,
+        "leftDay": null
+      },
+      {
+        "id": "m2",
+        "name": "Gias",
+        "joinedDay": 20803,
+        "leftDay": null
+      },
+      {
+        "id": "m3",
+        "name": "Hasan",
+        "joinedDay": 20727,
+        "leftDay": 20797
+      },
+      {
+        "id": "m4",
+        "name": "Imran",
+        "joinedDay": 20830,
+        "leftDay": null
+      }
+    ],
+    "meals": [],
+    "costs": [
+      {
+        "id": "c1",
+        "day": 20788,
+        "kind": "SHARED",
+        "amount": 570000,
+        "paidBy": null,
+        "chargedTo": null,
+        "status": "APPROVED",
+        "title": "Rent"
+      }
+    ],
+    "deposits": [
+      {
+        "id": "d1",
+        "memberId": "m1",
+        "day": 20788,
+        "amount": 300000,
+        "status": "APPROVED"
+      },
+      {
+        "id": "d2",
+        "memberId": "m2",
+        "day": 20803,
+        "amount": 200000,
+        "status": "APPROVED"
+      },
+      {
+        "id": "d3",
+        "memberId": "m3",
+        "day": 20788,
+        "amount": 100000,
+        "status": "APPROVED"
+      }
+    ],
+    "carryIn": {
+      "m1": -2000,
+      "m4": 5000
+    }
+  },
+  "expected": {
+    "totalBazar": 0,
+    "totalUnits": 0,
+    "totalShared": 570000,
+    "cashInHand": 33000,
+    "mealRatePaisa": null,
+    "warnings": [],
+    "lines": [
+      {
+        "memberId": "m1",
+        "mealUnits": 0,
+        "mealCost": 0,
+        "sharedCost": 310000,
+        "personalCost": 0,
+        "credits": 300000,
+        "carryIn": -2000,
+        "balance": -12000
+      },
+      {
+        "memberId": "m2",
+        "mealUnits": 0,
+        "mealCost": 0,
+        "sharedCost": 160000,
+        "personalCost": 0,
+        "credits": 200000,
+        "carryIn": 0,
+        "balance": 40000
+      },
+      {
+        "memberId": "m3",
+        "mealUnits": 0,
+        "mealCost": 0,
+        "sharedCost": 100000,
+        "personalCost": 0,
+        "credits": 100000,
+        "carryIn": 0,
+        "balance": 0
+      },
+      {
+        "memberId": "m4",
+        "mealUnits": 0,
+        "mealCost": 0,
+        "sharedCost": 0,
+        "personalCost": 0,
+        "credits": 0,
+        "carryIn": 5000,
+        "balance": 5000
+      }
+    ]
+  }
+}

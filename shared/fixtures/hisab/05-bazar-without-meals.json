@@ -1,0 +1,114 @@
+{
+  "name": "05-bazar-without-meals",
+  "description": "Bazar but no meals: shared equally between members in the month, with a warning; a member who left earlier pays nothing",
+  "input": {
+    "period": {
+      "startDay": 20788,
+      "endDay": 20818
+    },
+    "sharedSplit": "EQUAL",
+    "members": [
+      {
+        "id": "m1",
+        "name": "Jamal",
+        "joinedDay": 20788,
+        "leftDay": null
+      },
+      {
+        "id": "m2",
+        "name": "Kabir",
+        "joinedDay": 20788,
+        "leftDay": null
+      },
+      {
+        "id": "m3",
+        "name": "Liton",
+        "joinedDay": 20788,
+        "leftDay": null
+      },
+      {
+        "id": "m4",
+        "name": "Mamun",
+        "joinedDay": 20666,
+        "leftDay": 20777
+      }
+    ],
+    "meals": [],
+    "costs": [
+      {
+        "id": "c1",
+        "day": 20788,
+        "kind": "BAZAR",
+        "amount": 100000,
+        "paidBy": null,
+        "chargedTo": null,
+        "status": "APPROVED",
+        "title": ""
+      },
+      {
+        "id": "c2",
+        "day": 20788,
+        "kind": "SHARED",
+        "amount": 90000,
+        "paidBy": null,
+        "chargedTo": null,
+        "status": "APPROVED",
+        "title": ""
+      }
+    ],
+    "deposits": [],
+    "carryIn": {}
+  },
+  "expected": {
+    "totalBazar": 100000,
+    "totalUnits": 0,
+    "totalShared": 90000,
+    "cashInHand": -190000,
+    "mealRatePaisa": null,
+    "warnings": [
+      "BAZAR_WITHOUT_MEALS"
+    ],
+    "lines": [
+      {
+        "memberId": "m1",
+        "mealUnits": 0,
+        "mealCost": 33334,
+        "sharedCost": 30000,
+        "personalCost": 0,
+        "credits": 0,
+        "carryIn": 0,
+        "balance": -63334
+      },
+      {
+        "memberId": "m2",
+        "mealUnits": 0,
+        "mealCost": 33333,
+        "sharedCost": 30000,
+        "personalCost": 0,
+        "credits": 0,
+        "carryIn": 0,
+        "balance": -63333
+      },
+      {
+        "memberId": "m3",
+        "mealUnits": 0,
+        "mealCost": 33333,
+        "sharedCost": 30000,
+        "personalCost": 0,
+        "credits": 0,
+        "carryIn": 0,
+        "balance": -63333
+      },
+      {
+        "memberId": "m4",
+        "mealUnits": 0,
+        "mealCost": 0,
+        "sharedCost": 0,
+        "personalCost": 0,
+        "credits": 0,
+        "carryIn": 0,
+        "balance": 0
+      }
+    ]
+  }
+}

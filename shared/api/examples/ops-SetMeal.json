@@ -1,0 +1,37 @@
+{
+  "title": "Turn my lunch tomorrow off",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/ops",
+    "headers": {
+      "Authorization": "Bearer example-session-token-sajib"
+    },
+    "body": {
+      "ops": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000007",
+          "type": "SetMeal",
+          "payload": {
+            "memberId": "00000000-0000-4000-8000-000000000008",
+            "day": 20828,
+            "mealTypeId": "00000000-0000-4000-8000-000000000009",
+            "qty": 0,
+            "guestQty": 0
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "results": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000007",
+          "status": "ok",
+          "version": 31
+        }
+      ]
+    }
+  }
+}

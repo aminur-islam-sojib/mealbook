@@ -1,0 +1,16 @@
+{
+  "title": "Delete my account",
+  "request": {
+    "method": "DELETE",
+    "path": "/v1/me",
+    "headers": {
+      "Authorization": "Bearer example-session-token-rahim"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "ok": true
+    }
+  }
+}

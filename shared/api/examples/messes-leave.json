@@ -1,0 +1,17 @@
+{
+  "title": "Leave the mess (not the Owner)",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/leave",
+    "headers": {
+      "Authorization": "Bearer example-session-token-sajib"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "memberId": "00000000-0000-4000-8000-000000000008",
+      "lastDay": 20828
+    }
+  }
+}

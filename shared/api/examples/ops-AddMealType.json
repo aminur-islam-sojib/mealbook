@@ -1,0 +1,37 @@
+{
+  "title": "Add a meal type",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/ops",
+    "headers": {
+      "Authorization": "Bearer example-session-token-karim"
+    },
+    "body": {
+      "ops": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000031",
+          "type": "AddMealType",
+          "payload": {
+            "id": "00000000-0000-4000-8000-000000000032",
+            "name": "Snacks",
+            "weight": 25,
+            "cutoffDayOffset": 0,
+            "cutoffMinute": 900
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "results": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000031",
+          "status": "ok",
+          "version": 83
+        }
+      ]
+    }
+  }
+}

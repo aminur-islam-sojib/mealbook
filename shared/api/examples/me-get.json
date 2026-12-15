@@ -1,0 +1,29 @@
+{
+  "title": "Me and my messes",
+  "request": {
+    "method": "GET",
+    "path": "/v1/me",
+    "headers": {
+      "Authorization": "Bearer example-session-token-rahim"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "user": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Rahim Uddin",
+        "email": "rahim@example.com",
+        "photoUrl": "https://example.com/rahim.png"
+      },
+      "messes": [
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "Green Mess",
+          "memberId": "00000000-0000-4000-8000-000000000003",
+          "role": "OWNER"
+        }
+      ]
+    }
+  }
+}

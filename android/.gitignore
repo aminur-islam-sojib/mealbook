@@ -1,0 +1,15 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+*.apk
+*.aab
+*.jks
+keystore.properties
+# The shared debug key is committed on purpose (see docs/GOOGLE-SIGN-IN.md).
+*.keystore
+!app/debug.keystore

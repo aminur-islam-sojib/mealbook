@@ -1,0 +1,22 @@
+{
+  "title": "Make a code for one member without the app to claim",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/invites",
+    "headers": {
+      "Authorization": "Bearer example-session-token-rahim"
+    },
+    "body": {
+      "claimMemberId": "00000000-0000-4000-8000-000000000006"
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "code": "H4N8P3WT",
+      "expiresAt": 1800072000000,
+      "claimMemberId": "00000000-0000-4000-8000-000000000006",
+      "usesLeft": 1
+    }
+  }
+}

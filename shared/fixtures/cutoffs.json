@@ -1,0 +1,91 @@
+{
+  "description": "Asia/Dhaka is UTC+6 all year. cutoffMillis(day, offset, minute) = ((day+offset)*86400 + minute*60 - 21600)*1000. A meal is locked when now >= cutoff.",
+  "cutoffs": [
+    {
+      "name": "Lunch 9:00 AM, same day",
+      "day": 20801,
+      "cutoffDayOffset": 0,
+      "cutoffMinute": 540,
+      "cutoffMillis": 1797217200000
+    },
+    {
+      "name": "Breakfast 10:00 PM, day before",
+      "day": 20801,
+      "cutoffDayOffset": -1,
+      "cutoffMinute": 1320,
+      "cutoffMillis": 1797177600000
+    },
+    {
+      "name": "Dinner 4:00 PM, same day",
+      "day": 20801,
+      "cutoffDayOffset": 0,
+      "cutoffMinute": 960,
+      "cutoffMillis": 1797242400000
+    },
+    {
+      "name": "Midnight cutoff",
+      "day": 20801,
+      "cutoffDayOffset": 0,
+      "cutoffMinute": 0,
+      "cutoffMillis": 1797184800000
+    }
+  ],
+  "locked": [
+    {
+      "cutoffMillis": 1797217200000,
+      "nowMillis": 1797217199999,
+      "locked": false
+    },
+    {
+      "cutoffMillis": 1797217200000,
+      "nowMillis": 1797217200000,
+      "locked": true
+    },
+    {
+      "cutoffMillis": 1797217200000,
+      "nowMillis": 1797220800000,
+      "locked": true
+    },
+    {
+      "cutoffMillis": 1797177600000,
+      "nowMillis": 1797177540000,
+      "locked": false
+    }
+  ],
+  "dhakaDay": [
+    {
+      "nowMillis": 1797184800000,
+      "day": 20801
+    },
+    {
+      "nowMillis": 1797184799999,
+      "day": 20800
+    },
+    {
+      "nowMillis": 1797271199999,
+      "day": 20801
+    },
+    {
+      "nowMillis": 0,
+      "day": 0
+    },
+    {
+      "nowMillis": -21600001,
+      "day": -1
+    }
+  ],
+  "dhakaMinute": [
+    {
+      "nowMillis": 1797217200000,
+      "minute": 540
+    },
+    {
+      "nowMillis": 1797184800000,
+      "minute": 0
+    },
+    {
+      "nowMillis": 1797271170000,
+      "minute": 1439
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "name": "02-rounding",
+  "description": "PRD 6.4: 10,000 bazar shared by 3 equal members gives 3,333.34 / 3,333.33 / 3,333.33",
+  "input": {
+    "period": {
+      "startDay": 20788,
+      "endDay": 20818
+    },
+    "sharedSplit": "EQUAL",
+    "members": [
+      {
+        "id": "m1",
+        "name": "Amin",
+        "joinedDay": 20788,
+        "leftDay": null
+      },
+      {
+        "id": "m2",
+        "name": "Babu",
+        "joinedDay": 20788,
+        "leftDay": null
+      },
+      {
+        "id": "m3",
+        "name": "Chandan",
+        "joinedDay": 20788,
+        "leftDay": null
+      }
+    ],
+    "meals": [
+      {
+        "memberId": "m1",
+        "day": 20788,
+        "qty": 1,
+        "guestQty": 0,
+        "weight": 100,
+        "locked": true
+      },
+      {
+        "memberId": "m2",
+        "day": 20788,
+        "qty": 1,
+        "guestQty": 0,
+        "weight": 100,
+        "locked": true
+      },
+      {
+        "memberId": "m3",
+        "day": 20788,
+        "qty": 1,
+        "guestQty": 0,
+        "weight": 100,
+        "locked": true
+      }
+    ],
+    "costs": [
+      {
+        "id": "c1",
+        "day": 20788,
+        "kind": "BAZAR",
+        "amount": 1000000,
+        "paidBy": null,
+        "chargedTo": null,
+        "status": "APPROVED",
+        "title": ""
+      }
+    ],
+    "deposits": [],
+    "carryIn": {}
+  },
+  "expected": {
+    "totalBazar": 1000000,
+    "totalUnits": 300,
+    "totalShared": 0,
+    "cashInHand": -1000000,
+    "mealRatePaisa": 333333,
+    "warnings": [],
+    "lines": [
+      {
+        "memberId": "m1",
+        "mealUnits": 100,
+        "mealCost": 333334,
+        "sharedCost": 0,
+        "personalCost": 0,
+        "credits": 0,
+        "carryIn": 0,
+        "balance": -333334
+      },
+      {
+        "memberId": "m2",
+        "mealUnits": 100,
+        "mealCost": 333333,
+        "sharedCost": 0,
+        "personalCost": 0,
+        "credits": 0,
+        "carryIn": 0,
+        "balance": -333333
+      },
+      {
+        "memberId": "m3",
+        "mealUnits": 100,
+        "mealCost": 333333,
+        "sharedCost": 0,
+        "personalCost": 0,
+        "credits": 0,
+        "carryIn": 0,
+        "balance": -333333
+      }
+    ]
+  }
+}

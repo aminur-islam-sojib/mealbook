@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MealBook</string>
+    <string name="back">Back</string>
+
+    <!-- Phase 0 check screen -->
+    <string name="phase0_chip">Phase 0</string>
+    <string name="worked_example">November 2026 · worked example</string>
+    <string name="meal_rate">Meal rate</string>
+    <string name="meal_rate_note">Bazar %1$s ÷ %2$s meals</string>
+    <string name="bazar">Bazar</string>
+    <string name="shared_costs">Shared</string>
+    <string name="cash_in_hand">Cash in hand</string>
+    <string name="balances">Balances</string>
+    <string name="meals_count">%1$s meals</string>
+    <string name="gets_back">gets back</string>
+    <string name="must_pay">must pay</string>
+    <string name="balances_add_up">Balances add up to cash in hand</string>
+    <string name="balances_dont_add_up">Balances do not add up!</string>
+    <string name="spikes">Spikes</string>
+    <string name="s1_title">S1 · Google sign-in</string>
+    <string name="s1_note">Sign in on this phone and see the account</string>
+    <string name="s2_title">S2 · Server ping</string>
+    <string name="s2_note">Round trip to the server over Wi-Fi</string>
+    <string name="s3_title">S3 · Meal sheet 30 × 31</string>
+    <string name="s3_note">Scroll a full month for 30 members</string>
+    <string name="s4_title">S4 · App size</string>
+    <string name="s4_note">Target: under 2 MB</string>
+    <string name="size_value">%1$s MB</string>
+    <string name="theme_and_parts">Theme and parts</string>
+    <string name="theme_and_parts_note">Colours, buttons, tiles and text sizes</string>
+    <string name="change_theme">Change theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <!-- Theme and parts -->
+    <string name="theme">Theme</string>
+    <string name="text_size">Text size</string>
+    <string name="text_small">Small</string>
+    <string name="text_normal">Normal</string>
+    <string name="text_large">Large</string>
+    <string name="text_largest">Largest</string>
+    <string name="colours">Colours</string>
+    <string name="buttons">Buttons</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="chips">Chips</string>
+    <string name="waiting_approval">Waiting approval</string>
+    <string name="december">December</string>
+    <string name="toggles">Toggles</string>
+    <string name="lunch_tomorrow">Lunch tomorrow</string>
+    <string name="dinner_tomorrow">Dinner tomorrow</string>
+    <string name="tiles">Tiles</string>
+    <string name="my_meals">My meals</string>
+    <string name="my_cost">My cost</string>
+    <string name="my_deposit">My deposit</string>
+    <string name="of_month">%1$s of the month</string>
+
+    <!-- S1 -->
+    <string name="signin_title">Google sign-in</string>
+    <string name="signin_button">Sign in with Google</string>
+    <string name="signin_no_client">No sign-in client ID yet. Add mealbook.googleWebClientId to local.properties and build again. See docs/GOOGLE-SIGN-IN.md.</string>
+    <string name="signin_working">Signing in…</string>
+    <string name="signin_ok">Signed in, %1$s ms</string>
+    <string name="signin_name">Name</string>
+    <string name="signin_email">Email</string>
+    <string name="signin_token">ID token</string>
+    <string name="signin_token_chars">%1$s characters</string>
+    <string name="signin_cancelled">Sign-in was cancelled</string>
+    <string name="signin_no_account">No Google account on this phone, or the client ID does not match this app\'s key.</string>
+    <string name="signin_failed">Sign-in failed: %1$s</string>
+    <string name="signout">Sign out</string>
+    <string name="signin_server_note">The server checks this token from Phase 1.</string>
+
+    <!-- S2 -->
+    <string name="ping_title">Server ping</string>
+    <string name="server_url">Server address</string>
+    <string name="ping_button">Ping 5 times</string>
+    <string name="ping_working">Pinging…</string>
+    <string name="ping_try">Try %1$s: %2$s ms</string>
+    <string name="ping_failed">Try %1$s failed: %2$s</string>
+    <string name="ping_median">Middle time: %1$s ms</string>
+    <string name="ping_target">Target: under 2,000 ms</string>
+    <string name="ping_day_match">Server and phone agree on today\'s Dhaka date</string>
+    <string name="ping_day_mismatch">Server says day %1$s, phone says %2$s: check the clocks</string>
+    <string name="ping_help">Run the server on a laptop (npm start in server/), join the same Wi-Fi and type the laptop\'s address, like http://192.168.0.10:3000</string>
+
+    <!-- S3 -->
+    <string name="sheet_title">Meal sheet</string>
+    <string name="sheet_member">Member %1$s</string>
+    <string name="sheet_hint">Tap a cell: 0 → 1 → 2 meals. Scroll both ways.</string>
+    <string name="sheet_fps">%1$s fps · %2$s slow frames</string>
+    <string name="sheet_fps_idle">Scroll to measure</string>
+    <string name="sheet_total">Total</string>
+    <string name="sheet_cell">%1$s, day %2$s, %3$s meals</string>
+</resources>

@@ -1,0 +1,27 @@
+{
+  "title": "Create a mess (the phone makes the id, so a retry is safe)",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes",
+    "headers": {
+      "Authorization": "Bearer example-session-token-rahim"
+    },
+    "body": {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Green Mess",
+      "preset": "THREE_MEALS",
+      "lang": "en",
+      "sharedSplit": "EQUAL",
+      "monthStartDay": 1
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Green Mess",
+      "memberId": "00000000-0000-4000-8000-000000000003",
+      "role": "OWNER"
+    }
+  }
+}

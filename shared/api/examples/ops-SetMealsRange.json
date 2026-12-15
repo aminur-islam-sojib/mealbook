@@ -1,0 +1,41 @@
+{
+  "title": "Meals off from 15 to 18 January (going home)",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/ops",
+    "headers": {
+      "Authorization": "Bearer example-session-token-sajib"
+    },
+    "body": {
+      "ops": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000010",
+          "type": "SetMealsRange",
+          "payload": {
+            "memberId": "00000000-0000-4000-8000-000000000008",
+            "fromDay": 20833,
+            "toDay": 20836,
+            "mealTypeIds": [
+              "00000000-0000-4000-8000-000000000011",
+              "00000000-0000-4000-8000-000000000009",
+              "00000000-0000-4000-8000-000000000012"
+            ],
+            "qty": 0
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "results": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000010",
+          "status": "ok",
+          "version": 44
+        }
+      ]
+    }
+  }
+}

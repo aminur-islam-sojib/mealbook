@@ -1,0 +1,15 @@
+{
+  "title": "Is the server up? What day is it in Dhaka?",
+  "request": {
+    "method": "GET",
+    "path": "/health"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "ok": true,
+      "time": "2027-01-09T04:00:00.000Z",
+      "dhakaToday": 20827
+    }
+  }
+}

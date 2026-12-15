@@ -1,0 +1,22 @@
+{
+  "title": "Join with a code",
+  "request": {
+    "method": "POST",
+    "path": "/v1/join",
+    "headers": {
+      "Authorization": "Bearer example-session-token-karim"
+    },
+    "body": {
+      "code": "K7Q2M9XA"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Green Mess",
+      "memberId": "00000000-0000-4000-8000-000000000004",
+      "role": "MEMBER"
+    }
+  }
+}

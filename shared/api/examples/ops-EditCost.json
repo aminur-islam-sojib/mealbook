@@ -1,0 +1,40 @@
+{
+  "title": "Fix the amount",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/ops",
+    "headers": {
+      "Authorization": "Bearer example-session-token-karim"
+    },
+    "body": {
+      "ops": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000016",
+          "type": "EditCost",
+          "payload": {
+            "id": "00000000-0000-4000-8000-000000000015",
+            "day": 20827,
+            "kind": "BAZAR",
+            "amount": 254050,
+            "title": "Bazar",
+            "note": "Fish, rice, oil",
+            "paidByMemberId": null,
+            "chargedMemberId": null
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "results": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000016",
+          "status": "ok",
+          "version": 51
+        }
+      ]
+    }
+  }
+}

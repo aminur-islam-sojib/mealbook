@@ -1,0 +1,250 @@
+{
+  "description": "Input limits. Names and titles are trimmed first; lengths count UTF-16 units (String.length in Kotlin and JS).",
+  "cases": [
+    {
+      "rule": "mealQty",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "rule": "mealQty",
+      "value": 1,
+      "ok": true
+    },
+    {
+      "rule": "mealQty",
+      "value": 5,
+      "ok": true
+    },
+    {
+      "rule": "mealQty",
+      "value": 6,
+      "ok": false
+    },
+    {
+      "rule": "mealQty",
+      "value": -1,
+      "ok": false
+    },
+    {
+      "rule": "guestQty",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "rule": "guestQty",
+      "value": 10,
+      "ok": true
+    },
+    {
+      "rule": "guestQty",
+      "value": 11,
+      "ok": false
+    },
+    {
+      "rule": "guestQty",
+      "value": -1,
+      "ok": false
+    },
+    {
+      "rule": "costAmount",
+      "value": 1,
+      "ok": true
+    },
+    {
+      "rule": "costAmount",
+      "value": 0,
+      "ok": false
+    },
+    {
+      "rule": "costAmount",
+      "value": -5,
+      "ok": false
+    },
+    {
+      "rule": "costAmount",
+      "value": 10000000000,
+      "ok": true
+    },
+    {
+      "rule": "costAmount",
+      "value": 10000000001,
+      "ok": false
+    },
+    {
+      "rule": "depositAmount",
+      "value": 500,
+      "ok": true
+    },
+    {
+      "rule": "depositAmount",
+      "value": -500,
+      "ok": true
+    },
+    {
+      "rule": "depositAmount",
+      "value": 0,
+      "ok": false
+    },
+    {
+      "rule": "depositAmount",
+      "value": 10000000000,
+      "ok": true
+    },
+    {
+      "rule": "depositAmount",
+      "value": -10000000001,
+      "ok": false
+    },
+    {
+      "rule": "weight",
+      "value": 1,
+      "ok": true
+    },
+    {
+      "rule": "weight",
+      "value": 50,
+      "ok": true
+    },
+    {
+      "rule": "weight",
+      "value": 500,
+      "ok": true
+    },
+    {
+      "rule": "weight",
+      "value": 0,
+      "ok": false
+    },
+    {
+      "rule": "weight",
+      "value": 501,
+      "ok": false
+    },
+    {
+      "rule": "cutoffMinute",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "rule": "cutoffMinute",
+      "value": 1439,
+      "ok": true
+    },
+    {
+      "rule": "cutoffMinute",
+      "value": 1440,
+      "ok": false
+    },
+    {
+      "rule": "cutoffMinute",
+      "value": -1,
+      "ok": false
+    },
+    {
+      "rule": "cutoffDayOffset",
+      "value": 0,
+      "ok": true
+    },
+    {
+      "rule": "cutoffDayOffset",
+      "value": -1,
+      "ok": true
+    },
+    {
+      "rule": "cutoffDayOffset",
+      "value": 1,
+      "ok": false
+    },
+    {
+      "rule": "cutoffDayOffset",
+      "value": -2,
+      "ok": false
+    },
+    {
+      "rule": "monthStartDay",
+      "value": 1,
+      "ok": true
+    },
+    {
+      "rule": "monthStartDay",
+      "value": 28,
+      "ok": true
+    },
+    {
+      "rule": "monthStartDay",
+      "value": 0,
+      "ok": false
+    },
+    {
+      "rule": "monthStartDay",
+      "value": 29,
+      "ok": false
+    },
+    {
+      "rule": "name",
+      "value": "Rahim",
+      "ok": true
+    },
+    {
+      "rule": "name",
+      "value": "রহিম",
+      "ok": true
+    },
+    {
+      "rule": "name",
+      "value": "",
+      "ok": false
+    },
+    {
+      "rule": "name",
+      "value": "   ",
+      "ok": false
+    },
+    {
+      "rule": "name",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ok": true
+    },
+    {
+      "rule": "name",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ok": false
+    },
+    {
+      "rule": "title",
+      "value": "Bazar",
+      "ok": true
+    },
+    {
+      "rule": "title",
+      "value": "",
+      "ok": false
+    },
+    {
+      "rule": "title",
+      "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "ok": true
+    },
+    {
+      "rule": "title",
+      "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "ok": false
+    },
+    {
+      "rule": "note",
+      "value": "",
+      "ok": true
+    },
+    {
+      "rule": "note",
+      "value": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+      "ok": true
+    },
+    {
+      "rule": "note",
+      "value": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+      "ok": false
+    }
+  ]
+}

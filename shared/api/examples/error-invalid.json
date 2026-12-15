@@ -1,0 +1,20 @@
+{
+  "title": "Errors: a bad request body",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes",
+    "headers": {
+      "Authorization": "Bearer example-session-token-rahim"
+    },
+    "body": {
+      "name": ""
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "error": "INVALID",
+      "message": "name: 1 to 40 characters"
+    }
+  }
+}

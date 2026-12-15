@@ -1,0 +1,34 @@
+{
+  "title": "Rename a member",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/ops",
+    "headers": {
+      "Authorization": "Bearer example-session-token-karim"
+    },
+    "body": {
+      "ops": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000030",
+          "type": "RenameMember",
+          "payload": {
+            "memberId": "00000000-0000-4000-8000-000000000006",
+            "name": "Tanvir Ahmed"
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "results": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000030",
+          "status": "ok",
+          "version": 77
+        }
+      ]
+    }
+  }
+}

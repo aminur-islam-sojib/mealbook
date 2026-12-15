@@ -1,0 +1,119 @@
+{
+  "description": "Epoch days count local (Dhaka) calendar days from 1970-01-01. periodFor(day, monthStartDay) is the billing month that contains day; monthStartDay is 1..28.",
+  "epochDays": [
+    {
+      "date": "1970-01-01",
+      "epochDay": 0
+    },
+    {
+      "date": "1969-12-31",
+      "epochDay": -1
+    },
+    {
+      "date": "2000-03-01",
+      "epochDay": 11017
+    },
+    {
+      "date": "2026-11-01",
+      "epochDay": 20758
+    },
+    {
+      "date": "2026-12-01",
+      "epochDay": 20788
+    },
+    {
+      "date": "2026-12-14",
+      "epochDay": 20801
+    },
+    {
+      "date": "2026-12-31",
+      "epochDay": 20818
+    },
+    {
+      "date": "2027-01-01",
+      "epochDay": 20819
+    },
+    {
+      "date": "2027-02-28",
+      "epochDay": 20877
+    },
+    {
+      "date": "2028-02-29",
+      "epochDay": 21243
+    }
+  ],
+  "periods": [
+    {
+      "day": 20801,
+      "date": "2026-12-14",
+      "monthStartDay": 1,
+      "startDay": 20788,
+      "endDay": 20818,
+      "start": "2026-12-01",
+      "end": "2026-12-31"
+    },
+    {
+      "day": 20801,
+      "date": "2026-12-14",
+      "monthStartDay": 5,
+      "startDay": 20792,
+      "endDay": 20822,
+      "start": "2026-12-05",
+      "end": "2027-01-04"
+    },
+    {
+      "day": 20790,
+      "date": "2026-12-03",
+      "monthStartDay": 5,
+      "startDay": 20762,
+      "endDay": 20791,
+      "start": "2026-11-05",
+      "end": "2026-12-04"
+    },
+    {
+      "day": 20877,
+      "date": "2027-02-28",
+      "monthStartDay": 1,
+      "startDay": 20850,
+      "endDay": 20877,
+      "start": "2027-02-01",
+      "end": "2027-02-28"
+    },
+    {
+      "day": 21243,
+      "date": "2028-02-29",
+      "monthStartDay": 1,
+      "startDay": 21215,
+      "endDay": 21243,
+      "start": "2028-02-01",
+      "end": "2028-02-29"
+    },
+    {
+      "day": 20819,
+      "date": "2027-01-01",
+      "monthStartDay": 28,
+      "startDay": 20815,
+      "endDay": 20845,
+      "start": "2026-12-28",
+      "end": "2027-01-27"
+    },
+    {
+      "day": 20818,
+      "date": "2026-12-31",
+      "monthStartDay": 1,
+      "startDay": 20788,
+      "endDay": 20818,
+      "start": "2026-12-01",
+      "end": "2026-12-31"
+    },
+    {
+      "day": 20833,
+      "date": "2027-01-15",
+      "monthStartDay": 15,
+      "startDay": 20833,
+      "endDay": 20863,
+      "start": "2027-01-15",
+      "end": "2027-02-14"
+    }
+  ]
+}

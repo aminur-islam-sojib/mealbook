@@ -1,0 +1,22 @@
+{
+  "title": "Claim a member without the app",
+  "request": {
+    "method": "POST",
+    "path": "/v1/join",
+    "headers": {
+      "Authorization": "Bearer example-session-token-tanvir"
+    },
+    "body": {
+      "code": "H4N8P3WT"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Green Mess",
+      "memberId": "00000000-0000-4000-8000-000000000006",
+      "role": "MEMBER"
+    }
+  }
+}

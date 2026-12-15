@@ -1,0 +1,19 @@
+{
+  "title": "Hand over ownership",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/owner",
+    "headers": {
+      "Authorization": "Bearer example-session-token-rahim"
+    },
+    "body": {
+      "memberId": "00000000-0000-4000-8000-000000000004"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "ownerMemberId": "00000000-0000-4000-8000-000000000004"
+    }
+  }
+}

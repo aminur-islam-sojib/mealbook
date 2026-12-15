@@ -1,0 +1,17 @@
+{
+  "title": "Errors: a mess you are not in looks like no mess at all",
+  "request": {
+    "method": "GET",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000059/sync",
+    "headers": {
+      "Authorization": "Bearer example-session-token-tanvir"
+    }
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "error": "NOT_FOUND",
+      "message": "Mess not found."
+    }
+  }
+}

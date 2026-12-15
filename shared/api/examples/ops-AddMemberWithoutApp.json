@@ -1,0 +1,34 @@
+{
+  "title": "Add a member who does not use the app",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/ops",
+    "headers": {
+      "Authorization": "Bearer example-session-token-rahim"
+    },
+    "body": {
+      "ops": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000005",
+          "type": "AddMemberWithoutApp",
+          "payload": {
+            "id": "00000000-0000-4000-8000-000000000006",
+            "name": "Tanvir"
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "results": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000005",
+          "status": "ok",
+          "version": 25
+        }
+      ]
+    }
+  }
+}

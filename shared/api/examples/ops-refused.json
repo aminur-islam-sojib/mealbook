@@ -1,0 +1,38 @@
+{
+  "title": "A refused op: lunch after its 9:00 cutoff",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/ops",
+    "headers": {
+      "Authorization": "Bearer example-session-token-sajib"
+    },
+    "body": {
+      "ops": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000035",
+          "type": "SetMeal",
+          "payload": {
+            "memberId": "00000000-0000-4000-8000-000000000008",
+            "day": 20827,
+            "mealTypeId": "00000000-0000-4000-8000-000000000009",
+            "qty": 0,
+            "guestQty": 0
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "results": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000035",
+          "status": "refused",
+          "error": "AFTER_CUTOFF",
+          "message": "The cutoff for this meal has passed."
+        }
+      ]
+    }
+  }
+}

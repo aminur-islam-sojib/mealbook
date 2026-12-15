@@ -1,0 +1,184 @@
+{
+  "name": "01-worked-example",
+  "description": "The PRD worked example (section 6.6): bazar 12,000, 240 meal units, shared 20,000, 4 members",
+  "input": {
+    "period": {
+      "startDay": 20758,
+      "endDay": 20787
+    },
+    "sharedSplit": "EQUAL",
+    "members": [
+      {
+        "id": "m1",
+        "name": "Rahim",
+        "joinedDay": 20758,
+        "leftDay": null
+      },
+      {
+        "id": "m2",
+        "name": "Karim",
+        "joinedDay": 20758,
+        "leftDay": null
+      },
+      {
+        "id": "m3",
+        "name": "Sajib",
+        "joinedDay": 20758,
+        "leftDay": null
+      },
+      {
+        "id": "m4",
+        "name": "Tanvir",
+        "joinedDay": 20758,
+        "leftDay": null
+      }
+    ],
+    "meals": [
+      {
+        "memberId": "m1",
+        "day": 20758,
+        "qty": 75,
+        "guestQty": 0,
+        "weight": 100,
+        "locked": true
+      },
+      {
+        "memberId": "m2",
+        "day": 20758,
+        "qty": 60,
+        "guestQty": 0,
+        "weight": 100,
+        "locked": true
+      },
+      {
+        "memberId": "m3",
+        "day": 20758,
+        "qty": 55,
+        "guestQty": 0,
+        "weight": 100,
+        "locked": true
+      },
+      {
+        "memberId": "m4",
+        "day": 20758,
+        "qty": 50,
+        "guestQty": 0,
+        "weight": 100,
+        "locked": true
+      }
+    ],
+    "costs": [
+      {
+        "id": "c1",
+        "day": 20760,
+        "kind": "BAZAR",
+        "amount": 1200000,
+        "paidBy": null,
+        "chargedTo": null,
+        "status": "APPROVED",
+        "title": "Bazar (month total)"
+      },
+      {
+        "id": "c2",
+        "day": 20758,
+        "kind": "SHARED",
+        "amount": 1600000,
+        "paidBy": null,
+        "chargedTo": null,
+        "status": "APPROVED",
+        "title": "Rent"
+      },
+      {
+        "id": "c3",
+        "day": 20758,
+        "kind": "SHARED",
+        "amount": 400000,
+        "paidBy": null,
+        "chargedTo": null,
+        "status": "APPROVED",
+        "title": "Gas and bua"
+      }
+    ],
+    "deposits": [
+      {
+        "id": "d1",
+        "memberId": "m1",
+        "day": 20758,
+        "amount": 900000,
+        "status": "APPROVED"
+      },
+      {
+        "id": "d2",
+        "memberId": "m2",
+        "day": 20758,
+        "amount": 700000,
+        "status": "APPROVED"
+      },
+      {
+        "id": "d3",
+        "memberId": "m3",
+        "day": 20758,
+        "amount": 800000,
+        "status": "APPROVED"
+      },
+      {
+        "id": "d4",
+        "memberId": "m4",
+        "day": 20758,
+        "amount": 800000,
+        "status": "APPROVED"
+      }
+    ],
+    "carryIn": {}
+  },
+  "expected": {
+    "totalBazar": 1200000,
+    "totalUnits": 24000,
+    "totalShared": 2000000,
+    "cashInHand": 0,
+    "mealRatePaisa": 5000,
+    "warnings": [],
+    "lines": [
+      {
+        "memberId": "m1",
+        "mealUnits": 7500,
+        "mealCost": 375000,
+        "sharedCost": 500000,
+        "personalCost": 0,
+        "credits": 900000,
+        "carryIn": 0,
+        "balance": 25000
+      },
+      {
+        "memberId": "m2",
+        "mealUnits": 6000,
+        "mealCost": 300000,
+        "sharedCost": 500000,
+        "personalCost": 0,
+        "credits": 700000,
+        "carryIn": 0,
+        "balance": -100000
+      },
+      {
+        "memberId": "m3",
+        "mealUnits": 5500,
+        "mealCost": 275000,
+        "sharedCost": 500000,
+        "personalCost": 0,
+        "credits": 800000,
+        "carryIn": 0,
+        "balance": 25000
+      },
+      {
+        "memberId": "m4",
+        "mealUnits": 5000,
+        "mealCost": 250000,
+        "sharedCost": 500000,
+        "personalCost": 0,
+        "credits": 800000,
+        "carryIn": 0,
+        "balance": 50000
+      }
+    ]
+  }
+}

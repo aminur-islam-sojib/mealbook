@@ -1,0 +1,17 @@
+{
+  "title": "Remove a member; 20 January is their last day (Owner only)",
+  "request": {
+    "method": "DELETE",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/members/00000000-0000-4000-8000-000000000006?lastDay=20838",
+    "headers": {
+      "Authorization": "Bearer example-session-token-rahim"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "memberId": "00000000-0000-4000-8000-000000000006",
+      "lastDay": 20838
+    }
+  }
+}

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">মিলবুক</string>
+    <string name="back">ফিরে যান</string>
+
+    <string name="phase0_chip">ফেজ ০</string>
+    <string name="worked_example">নভেম্বর ২০২৬ · উদাহরণ</string>
+    <string name="meal_rate">মিল রেট</string>
+    <string name="meal_rate_note">বাজার %1$s ÷ %2$s মিল</string>
+    <string name="bazar">বাজার</string>
+    <string name="shared_costs">যৌথ খরচ</string>
+    <string name="cash_in_hand">হাতে আছে</string>
+    <string name="balances">ব্যালান্স</string>
+    <string name="meals_count">%1$s মিল</string>
+    <string name="gets_back">পাবে</string>
+    <string name="must_pay">দিবে</string>
+    <string name="balances_add_up">সব ব্যালান্স মিলে হাতের টাকার সমান</string>
+    <string name="balances_dont_add_up">ব্যালান্স মিলছে না!</string>
+    <string name="spikes">পরীক্ষা</string>
+    <string name="s1_title">S1 · গুগল সাইন-ইন</string>
+    <string name="s1_note">এই ফোনে সাইন ইন করে অ্যাকাউন্ট দেখুন</string>
+    <string name="s2_title">S2 · সার্ভার পিং</string>
+    <string name="s2_note">ওয়াই-ফাইতে সার্ভারে যাওয়া-আসার সময়</string>
+    <string name="s3_title">S3 · মিল শিট ৩০ × ৩১</string>
+    <string name="s3_note">৩০ জনের পুরো মাস স্ক্রল করুন</string>
+    <string name="s4_title">S4 · অ্যাপের সাইজ</string>
+    <string name="s4_note">লক্ষ্য: ২ MB-এর কম</string>
+    <string name="size_value">%1$s MB</string>
+    <string name="theme_and_parts">থিম ও অংশ</string>
+    <string name="theme_and_parts_note">রং, বাটন, টাইল ও লেখার সাইজ</string>
+    <string name="change_theme">থিম বদলান</string>
+    <string name="theme_system">সিস্টেম</string>
+    <string name="theme_light">লাইট</string>
+    <string name="theme_dark">ডার্ক</string>
+
+    <string name="theme">থিম</string>
+    <string name="text_size">লেখার সাইজ</string>
+    <string name="text_small">ছোট</string>
+    <string name="text_normal">স্বাভাবিক</string>
+    <string name="text_large">বড়</string>
+    <string name="text_largest">সবচেয়ে বড়</string>
+    <string name="colours">রং</string>
+    <string name="buttons">বাটন</string>
+    <string name="save">সেভ করুন</string>
+    <string name="cancel">বাতিল</string>
+    <string name="chips">চিপ</string>
+    <string name="waiting_approval">অনুমোদনের অপেক্ষায়</string>
+    <string name="december">ডিসেম্বর</string>
+    <string name="toggles">টগল</string>
+    <string name="lunch_tomorrow">কাল দুপুরের মিল</string>
+    <string name="dinner_tomorrow">কাল রাতের মিল</string>
+    <string name="tiles">টাইল</string>
+    <string name="my_meals">আমার মিল</string>
+    <string name="my_cost">আমার খরচ</string>
+    <string name="my_deposit">আমার জমা</string>
+    <string name="of_month">মাসের %1$s</string>
+
+    <string name="signin_title">গুগল সাইন-ইন</string>
+    <string name="signin_button">গুগল দিয়ে সাইন ইন</string>
+    <string name="signin_no_client">এখনো সাইন-ইন ক্লায়েন্ট আইডি নেই। local.properties-এ mealbook.googleWebClientId যোগ করে আবার বিল্ড করুন। docs/GOOGLE-SIGN-IN.md দেখুন।</string>
+    <string name="signin_working">সাইন ইন হচ্ছে…</string>
+    <string name="signin_ok">সাইন ইন হয়েছে, %1$s ms</string>
+    <string name="signin_name">নাম</string>
+    <string name="signin_email">ইমেইল</string>
+    <string name="signin_token">আইডি টোকেন</string>
+    <string name="signin_token_chars">%1$s অক্ষর</string>
+    <string name="signin_cancelled">সাইন-ইন বাতিল হয়েছে</string>
+    <string name="signin_no_account">এই ফোনে কোনো গুগল অ্যাকাউন্ট নেই, অথবা ক্লায়েন্ট আইডি এই অ্যাপের কী-এর সাথে মিলছে না।</string>
+    <string name="signin_failed">সাইন-ইন হয়নি: %1$s</string>
+    <string name="signout">সাইন আউট</string>
+    <string name="signin_server_note">ফেজ ১ থেকে সার্ভার এই টোকেন যাচাই করবে।</string>
+
+    <string name="ping_title">সার্ভার পিং</string>
+    <string name="server_url">সার্ভারের ঠিকানা</string>
+    <string name="ping_button">৫ বার পিং করুন</string>
+    <string name="ping_working">পিং হচ্ছে…</string>
+    <string name="ping_try">চেষ্টা %1$s: %2$s ms</string>
+    <string name="ping_failed">চেষ্টা %1$s হয়নি: %2$s</string>
+    <string name="ping_median">মাঝের সময়: %1$s ms</string>
+    <string name="ping_target">লক্ষ্য: ২,০০০ ms-এর কম</string>
+    <string name="ping_day_match">সার্ভার আর ফোনে আজকের ঢাকার তারিখ মিলেছে</string>
+    <string name="ping_day_mismatch">সার্ভার বলছে দিন %1$s, ফোন বলছে %2$s: ঘড়ি দেখুন</string>
+    <string name="ping_help">ল্যাপটপে সার্ভার চালান (server/ ফোল্ডারে npm start), একই ওয়াই-ফাইতে থাকুন আর ল্যাপটপের ঠিকানা লিখুন, যেমন http://192.168.0.10:3000</string>
+
+    <string name="sheet_title">মিল শিট</string>
+    <string name="sheet_member">সদস্য %1$s</string>
+    <string name="sheet_hint">ঘরে চাপুন: ০ → ১ → ২ মিল। দুই দিকেই স্ক্রল করুন।</string>
+    <string name="sheet_fps">%1$s fps · %2$s ধীর ফ্রেম</string>
+    <string name="sheet_fps_idle">মাপতে স্ক্রল করুন</string>
+    <string name="sheet_total">মোট</string>
+    <string name="sheet_cell">%1$s, %2$s তারিখ, %3$s মিল</string>
+</resources>

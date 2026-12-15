@@ -1,0 +1,111 @@
+{
+  "name": "06-id-order-ties",
+  "description": "Lines come back sorted by member id; leftover paisa go to the biggest remainders, ties by id order",
+  "input": {
+    "period": {
+      "startDay": 20788,
+      "endDay": 20818
+    },
+    "sharedSplit": "EQUAL",
+    "members": [
+      {
+        "id": "b",
+        "name": "Nadim",
+        "joinedDay": 20788,
+        "leftDay": null
+      },
+      {
+        "id": "a",
+        "name": "Opu",
+        "joinedDay": 20788,
+        "leftDay": null
+      },
+      {
+        "id": "c",
+        "name": "Polash",
+        "joinedDay": 20788,
+        "leftDay": null
+      }
+    ],
+    "meals": [
+      {
+        "memberId": "c",
+        "day": 20788,
+        "qty": 1,
+        "guestQty": 0,
+        "weight": 100,
+        "locked": true
+      },
+      {
+        "memberId": "a",
+        "day": 20788,
+        "qty": 1,
+        "guestQty": 0,
+        "weight": 100,
+        "locked": true
+      },
+      {
+        "memberId": "b",
+        "day": 20788,
+        "qty": 1,
+        "guestQty": 0,
+        "weight": 100,
+        "locked": true
+      }
+    ],
+    "costs": [
+      {
+        "id": "c1",
+        "day": 20788,
+        "kind": "BAZAR",
+        "amount": 200,
+        "paidBy": null,
+        "chargedTo": null,
+        "status": "APPROVED",
+        "title": ""
+      }
+    ],
+    "deposits": [],
+    "carryIn": {}
+  },
+  "expected": {
+    "totalBazar": 200,
+    "totalUnits": 300,
+    "totalShared": 0,
+    "cashInHand": -200,
+    "mealRatePaisa": 67,
+    "warnings": [],
+    "lines": [
+      {
+        "memberId": "a",
+        "mealUnits": 100,
+        "mealCost": 67,
+        "sharedCost": 0,
+        "personalCost": 0,
+        "credits": 0,
+        "carryIn": 0,
+        "balance": -67
+      },
+      {
+        "memberId": "b",
+        "mealUnits": 100,
+        "mealCost": 67,
+        "sharedCost": 0,
+        "personalCost": 0,
+        "credits": 0,
+        "carryIn": 0,
+        "balance": -67
+      },
+      {
+        "memberId": "c",
+        "mealUnits": 100,
+        "mealCost": 66,
+        "sharedCost": 0,
+        "personalCost": 0,
+        "credits": 0,
+        "carryIn": 0,
+        "balance": -66
+      }
+    ]
+  }
+}

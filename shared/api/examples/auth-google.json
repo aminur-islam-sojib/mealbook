@@ -1,0 +1,23 @@
+{
+  "title": "Sign in with a Google ID token from Credential Manager",
+  "request": {
+    "method": "POST",
+    "path": "/v1/auth/google",
+    "body": {
+      "idToken": "google:rahim:rahim@example.com:Rahim",
+      "device": "vivo 1906"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "token": "example-session-token-rahim",
+      "user": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Rahim",
+        "email": "rahim@example.com",
+        "photoUrl": "https://example.com/rahim.png"
+      }
+    }
+  }
+}

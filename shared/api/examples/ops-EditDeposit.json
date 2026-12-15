@@ -1,0 +1,38 @@
+{
+  "title": "It was Nagad, not bKash",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/ops",
+    "headers": {
+      "Authorization": "Bearer example-session-token-karim"
+    },
+    "body": {
+      "ops": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000021",
+          "type": "EditDeposit",
+          "payload": {
+            "id": "00000000-0000-4000-8000-000000000020",
+            "day": 20827,
+            "memberId": "00000000-0000-4000-8000-000000000008",
+            "amount": 500000,
+            "method": "NAGAD",
+            "note": ""
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "results": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000021",
+          "status": "ok",
+          "version": 59
+        }
+      ]
+    }
+  }
+}

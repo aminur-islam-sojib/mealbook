@@ -1,0 +1,14 @@
+{
+  "title": "Errors: no or expired session",
+  "request": {
+    "method": "GET",
+    "path": "/v1/me"
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "error": "UNAUTHORIZED",
+      "message": "Sign in again."
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Change a meal type (here: switch it off)",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/ops",
+    "headers": {
+      "Authorization": "Bearer example-session-token-karim"
+    },
+    "body": {
+      "ops": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000033",
+          "type": "EditMealType",
+          "payload": {
+            "mealTypeId": "00000000-0000-4000-8000-000000000032",
+            "name": "Snacks",
+            "weight": 25,
+            "cutoffDayOffset": 0,
+            "cutoffMinute": 900,
+            "sort": 3,
+            "active": false
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "results": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000033",
+          "status": "ok",
+          "version": 85
+        }
+      ]
+    }
+  }
+}

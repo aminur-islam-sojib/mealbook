@@ -1,0 +1,20 @@
+{
+  "title": "Errors: your role does not allow it",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/members/00000000-0000-4000-8000-000000000004/role",
+    "headers": {
+      "Authorization": "Bearer example-session-token-rahim"
+    },
+    "body": {
+      "role": "MEMBER"
+    }
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "error": "FORBIDDEN",
+      "message": "Your role does not allow this."
+    }
+  }
+}

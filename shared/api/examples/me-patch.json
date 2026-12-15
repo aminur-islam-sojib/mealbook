@@ -1,0 +1,22 @@
+{
+  "title": "Change my own name",
+  "request": {
+    "method": "PATCH",
+    "path": "/v1/me",
+    "headers": {
+      "Authorization": "Bearer example-session-token-rahim"
+    },
+    "body": {
+      "name": "Rahim Uddin"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "Rahim Uddin",
+      "email": "rahim@example.com",
+      "photoUrl": "https://example.com/rahim.png"
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "name": "03-weights-guests-statuses",
+  "description": "Breakfast 0.5, a guest, a double lunch; unlocked, out-of-month, pending and rejected entries are ignored; bazar from own pocket; a personal charge; a refund",
+  "input": {
+    "period": {
+      "startDay": 20788,
+      "endDay": 20818
+    },
+    "sharedSplit": "EQUAL",
+    "members": [
+      {
+        "id": "m1",
+        "name": "Dipu",
+        "joinedDay": 20788,
+        "leftDay": null
+      },
+      {
+        "id": "m2",
+        "name": "Emon",
+        "joinedDay": 20788,
+        "leftDay": null
+      }
+    ],
+    "meals": [
+      {
+        "memberId": "m1",
+        "day": 20788,
+        "qty": 1,
+        "guestQty": 0,
+        "weight": 50,
+        "locked": true
+      },
+      {
+        "memberId": "m1",
+        "day": 20788,
+        "qty": 1,
+        "guestQty": 0,
+        "weight": 100,
+        "locked": true
+      },
+      {
+        "memberId": "m1",
+        "day": 20788,
+        "qty": 1,
+        "guestQty": 1,
+        "weight": 100,
+        "locked": true
+      },
+      {
+        "memberId": "m2",
+        "day": 20788,
+        "qty": 2,
+        "guestQty": 0,
+        "weight": 100,
+        "locked": true
+      },
+      {
+        "memberId": "m2",
+        "day": 20788,
+        "qty": 0,
+        "guestQty": 0,
+        "weight": 100,
+        "locked": true
+      },
+      {
+        "memberId": "m2",
+        "day": 20788,
+        "qty": 1,
+        "guestQty": 0,
+        "weight": 50,
+        "locked": false
+      },
+      {
+        "memberId": "m2",
+        "day": 20787,
+        "qty": 1,
+        "guestQty": 0,
+        "weight": 100,
+        "locked": true
+      }
+    ],
+    "costs": [
+      {
+        "id": "c1",
+        "day": 20788,
+        "kind": "BAZAR",
+        "amount": 110000,
+        "paidBy": null,
+        "chargedTo": null,
+        "status": "APPROVED",
+        "title": ""
+      },
+      {
+        "id": "c2",
+        "day": 20788,
+        "kind": "BAZAR",
+        "amount": 50000,
+        "paidBy": null,
+        "chargedTo": null,
+        "status": "PENDING",
+        "title": ""
+      },
+      {
+        "id": "c3",
+        "day": 20788,
+        "kind": "BAZAR",
+        "amount": 20000,
+        "paidBy": null,
+        "chargedTo": null,
+        "status": "REJECTED",
+        "title": ""
+      },
+      {
+        "id": "c4",
+        "day": 20789,
+        "kind": "BAZAR",
+        "amount": 33000,
+        "paidBy": "m2",
+        "chargedTo": null,
+        "status": "APPROVED",
+        "title": ""
+      },
+      {
+        "id": "c5",
+        "day": 20789,
+        "kind": "PERSONAL",
+        "amount": 5000,
+        "paidBy": null,
+        "chargedTo": "m1",
+        "status": "APPROVED",
+        "title": "Fine"
+      }
+    ],
+    "deposits": [
+      {
+        "id": "d1",
+        "memberId": "m1",
+        "day": 20788,
+        "amount": 100000,
+        "status": "APPROVED"
+      },
+      {
+        "id": "d2",
+        "memberId": "m2",
+        "day": 20788,
+        "amount": 60000,
+        "status": "APPROVED"
+      },
+      {
+        "id": "d3",
+        "memberId": "m2",
+        "day": 20788,
+        "amount": 10000,
+        "status": "PENDING"
+      },
+      {
+        "id": "d4",
+        "memberId": "m1",
+        "day": 20791,
+        "amount": -20000,
+        "status": "APPROVED"
+      }
+    ],
+    "carryIn": {}
+  },
+  "expected": {
+    "totalBazar": 143000,
+    "totalUnits": 550,
+    "totalShared": 0,
+    "cashInHand": 25000,
+    "mealRatePaisa": 26000,
+    "warnings": [],
+    "lines": [
+      {
+        "memberId": "m1",
+        "mealUnits": 350,
+        "mealCost": 91000,
+        "sharedCost": 0,
+        "personalCost": 5000,
+        "credits": 80000,
+        "carryIn": 0,
+        "balance": -16000
+      },
+      {
+        "memberId": "m2",
+        "mealUnits": 200,
+        "mealCost": 52000,
+        "sharedCost": 0,
+        "personalCost": 0,
+        "credits": 93000,
+        "carryIn": 0,
+        "balance": 41000
+      }
+    ]
+  }
+}

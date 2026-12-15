@@ -1,0 +1,20 @@
+{
+  "title": "Make someone the Manager (Owner only)",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/members/00000000-0000-4000-8000-000000000004/role",
+    "headers": {
+      "Authorization": "Bearer example-session-token-rahim"
+    },
+    "body": {
+      "role": "MANAGER"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "memberId": "00000000-0000-4000-8000-000000000004",
+      "role": "MANAGER"
+    }
+  }
+}

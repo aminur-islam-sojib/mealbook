@@ -1,0 +1,35 @@
+{
+  "title": "Mess name, shared cost split, month start day",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/ops",
+    "headers": {
+      "Authorization": "Bearer example-session-token-karim"
+    },
+    "body": {
+      "ops": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000034",
+          "type": "EditMessSettings",
+          "payload": {
+            "name": "Green Mess",
+            "sharedSplit": "BY_DAYS",
+            "monthStartDay": 1
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "results": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000034",
+          "status": "ok",
+          "version": 87
+        }
+      ]
+    }
+  }
+}

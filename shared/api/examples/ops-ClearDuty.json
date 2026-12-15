@@ -1,0 +1,34 @@
+{
+  "title": "Take the duty off",
+  "request": {
+    "method": "POST",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/ops",
+    "headers": {
+      "Authorization": "Bearer example-session-token-karim"
+    },
+    "body": {
+      "ops": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000029",
+          "type": "ClearDuty",
+          "payload": {
+            "day": 20830,
+            "memberId": "00000000-0000-4000-8000-000000000008"
+          }
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "results": [
+        {
+          "opId": "00000000-0000-4000-8000-000000000029",
+          "status": "ok",
+          "version": 75
+        }
+      ]
+    }
+  }
+}
