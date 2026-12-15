@@ -1,0 +1,35 @@
+# Development database, API server, and e2e tests, on your own computer only.
+#   docker compose -f docker-compose.dev.yml up -d      (start)
+#   docker compose -f docker-compose.dev.yml down       (stop; data stays in the volume)
+# It listens on 127.0.0.1:5433 only, with no password (trust), so nothing secret is in this
+# file. The live server (Phase 7) uses deploy/docker-compose.yml with a real password in .env.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: mealbook
+      POSTGRES_DB: mealbook
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - mealbook-dev-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U mealbook -d mealbook']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  server:
+    build: .
+    environment:
+      NODE_ENV: development
+      DEV_LOGIN: 'true'
+      DATABASE_URL: postgres://mealbook@postgres:5432/mealbook
+      PORT: 3000
+    ports:
+      - '3001:3000'
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  mealbook-dev-pg:
