@@ -1,6 +1,6 @@
 // Where the e2e tests find PostgreSQL. The default matches docker-compose.dev.yml.
 // Override with TEST_DATABASE_URL (the database named in it is dropped and made again).
-export const TEST_DATABASE_URL = process.env.TEST_DATABASE_URL ?? 'postgres://mealbook@localhost:5433/mealbook_test';
+export const TEST_DATABASE_URL = process.env.TEST_DATABASE_URL ?? 'postgres://mealbook@localhost:5434/mealbook_test';
 
 /** The same server, but the always-present "postgres" database, to drop and create the test one. */
 export function adminUrl(url: string): { admin: string; name: string } {

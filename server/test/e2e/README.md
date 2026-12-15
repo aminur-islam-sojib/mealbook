@@ -12,7 +12,7 @@ npm run test:e2e
 ```
 
 - `global-setup.ts` drops and makes the database `mealbook_test` (on the
-  server in `TEST_DATABASE_URL`, default `postgres://mealbook@localhost:5433/mealbook_test`)
+  server in `TEST_DATABASE_URL`, default `postgres://mealbook@localhost:5434/mealbook_test`)
   and runs every migration, once per run. It refuses any database whose name
   doesn't contain `test`.
 - Each file starts the app with `startApp()` (`harness.ts`), which empties

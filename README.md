@@ -61,7 +61,7 @@ docker compose -f docker-compose.dev.yml up -d --build
 ```
 
 The server brings the database up to date, then listens at
-`http://localhost:3001` (container port 3000). `http://localhost:3001/health`
+`http://localhost:3002` (container port 3000). `http://localhost:3002/health`
 should answer `{"ok":true,…}`. With
 `DEV_LOGIN=true` you can sign in with the ID token `dev:me:me@example.com:Me`
 (never in production: the server refuses to start that way). Settings are in

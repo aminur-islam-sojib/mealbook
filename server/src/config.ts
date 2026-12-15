@@ -27,7 +27,7 @@ const EnvSchema = z.object({
   RATE_LIMIT_OPS: z.coerce.number().int().min(1).default(120),
 });
 
-export const DEV_DATABASE_URL = 'postgres://mealbook@localhost:5433/mealbook';
+export const DEV_DATABASE_URL = 'postgres://mealbook@localhost:5434/mealbook';
 
 export class Config {
   readonly nodeEnv!: 'development' | 'production' | 'test';

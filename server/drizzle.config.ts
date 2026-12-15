@@ -6,5 +6,5 @@ export default defineConfig({
   schema: './src/db/schema.ts',
   out: './drizzle',
   casing: 'snake_case',
-  dbCredentials: { url: process.env.DATABASE_URL ?? 'postgres://mealbook@localhost:5433/mealbook' },
+  dbCredentials: { url: process.env.DATABASE_URL ?? 'postgres://mealbook@localhost:5434/mealbook' },
 });
