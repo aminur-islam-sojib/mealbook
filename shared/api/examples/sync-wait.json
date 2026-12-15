@@ -1,0 +1,19 @@
+{
+  "title": "Nothing new: with wait=N the server holds the answer up to N seconds (max 25) for a change",
+  "request": {
+    "method": "GET",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/sync?since=122&wait=1",
+    "headers": {
+      "Authorization": "Bearer example-session-token-karim"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "changes": {},
+      "next": 122,
+      "hasMore": false,
+      "serverTime": 1799550000000
+    }
+  }
+}

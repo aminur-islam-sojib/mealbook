@@ -1,6 +1,6 @@
 # MealBook — Build Plan
 
-Status: **Phase 1 built (15 Dec 2026): the server core, tested end to end (`PHASE-1-CHECKLIST.md`). Next: Phase 2.** Phase 0 done 14 Dec. App name: **MealBook**. Server: **NestJS + PostgreSQL**. Look: the **green theme** (`DESIGN.md`).
+Status: **Phase 2 built (15 Dec 2026): the app signs in, makes or joins a mess and syncs with the server, offline too (`PHASE-2-CHECKLIST.md`). Next: Phase 3 (meals).** Phase 1 done 15 Dec, Phase 0 done 14 Dec. App name: **MealBook**. Server: **NestJS + PostgreSQL**. Look: the **green theme** (`DESIGN.md`).
 
 **Goal: by the end of March 2027, MealBook is on the Play Store, and at
 least 10 real messes have run a full month in it with the same numbers as
@@ -253,8 +253,8 @@ the release key and its OAuth client (Phase 7).
 - **`shared/api/examples/`:** 42 real request/response pairs, one per
   endpoint and per op, recorded by a test and checked on every run.
 
-**Tests:** server unit **362** (the Phase 0 rules plus config, ids and lock
-days) · server end to end **204**, on PostgreSQL 16 (every op × every role
+**Tests:** server unit **365** (the Phase 0 rules plus config, ids and lock
+days) · server end to end **206**, on PostgreSQL 16 (every op × every role
 allowed and refused, every endpoint × every role, two clients, paging, the
 lock job run twice and twice at once, API examples) · all pass. Kotlin and
 app tests are unchanged from Phase 0. A real run of the built server
@@ -291,6 +291,20 @@ files (the affected esbuild dev server is never run).
 - Op answers are kept 120 days, longer than a session (90), so a phone can
   never resend an op whose answer is gone.
 
+**Fix after your laptop run (15 Dec)**
+
+Your laptop already had another project's PostgreSQL on port 5433, so
+MealBook's Docker database couldn't start, and the tests and server reached
+that other database instead. Fixed:
+- MealBook's development database moved to port **5434** (`MEALBOOK_PG_PORT`
+  to choose another); your Docker setup (database plus API container on port 3002) is kept.
+- The server refuses to set up a database that already has another
+  project's tables, and keeps its own migrations table
+  (`drizzle.mealbook_migrations`).
+- The e2e tests only ever drop a database named `mealbook…test…`.
+- 3 unit and 2 end-to-end tests for these; rehearsed with Docker: another
+  database on 5433, MealBook on 5434, then on 5435.
+
 **Left for later**
 - Month close, reopen and the result endpoint (Phase 5). Until then the open
   month from the mess's creation is the only month, and days after it are
@@ -301,3 +315,88 @@ files (the affected esbuild dev server is never run).
   secret) for real Google sign-in (`docs/GOOGLE-SIGN-IN.md`), and the S1–S3
   phone results if not sent yet. Until the client ID exists the app can use
   `DEV_LOGIN`.
+
+### Phase 2 log (15 Dec 2026)
+
+**Built**
+- **Server: long poll.** `GET /sync?…&wait=S` (1–25 s) holds the answer until
+  another phone changes the mess, so changes arrive in about a second without
+  push notifications (ARCHITECTURE section 18). 7 new end-to-end tests; 2 new
+  API examples (`sync-since-money.json`, `sync-wait.json`), 44 in all.
+- **Kotlin API types** in `core` (`api/Api.kt`, `api/Ops.kt`): every request,
+  answer and op payload, with kotlinx.serialization. A test reads all 44
+  examples and writes the requests back exactly. **`SyncTables`**: one list
+  of the 12 copied tables that makes the phone's SQLite tables and fills them
+  from sync rows; a test checks every example row against it.
+- **The phone's database** (`MealDb`, Android's own SQLite, no Room): the 12
+  tables, the outbox, how far each mess is synced, and my messes.
+- **Sync:** `Outbox` (a change and its op in one transaction), `SyncEngine`
+  (send in order in batches of 200, long-poll pull, put waiting ops back on
+  top, full re-sync after a refusal, 401 keeps everything, 404 removes the
+  mess, the server's clock for cutoffs), `SyncJob` (JobScheduler, sends
+  waiting changes when the network is back, even with the app closed),
+  `Network` (the offline strip), `Account` (sign-in and the online-only
+  calls).
+- **Screens:** sign-in (Google once the client ID is set; test sign-in with a
+  name and email while the server has `DEV_LOGIN`; the server address),
+  start (create or join), create a mess (name, 3 meals / 2 meals / Ramadan,
+  English or Bangla meal names, shared costs equal or by days), join (paste
+  the whole message, the code is found in it), Home (today's meal types with
+  their cutoffs and locks, members, invite, sync status, mess switcher),
+  Members (roles, You, No app, Not sent yet, left; add without the app),
+  a member (rename, Manager/Member, hand over ownership, remove from a date,
+  claim code, leave), invite (code, share, copy), menu (my name, my messes,
+  sync now, sign out with a warning when changes are unsent), settings
+  (theme, text size, server address), and the offline strip. English and
+  Bangla. The Phase 0 check screen and spikes are gone.
+
+**Tests:** server unit **365** · server end to end **213** (206 + 7 long
+poll) · Kotlin core **24** (16 + API examples, sync tables, invite codes) ·
+app **27**: database 3 (every column of every example row stored and read
+back), sync engine 12 (against a fake server: ack, refusal → undo, offline,
+background job, put-back of waiting ops, 401, 404, paging, long poll, server
+clock, older rows), screens 10 (light, dark, Bangla), and **two phones 2,
+against the real server** · all pass.
+
+**Phase 2's "done when", against the real server** (two phones in one
+process, each with its own database, session and sync engine; `TwoPhonesE2eTest`):
+- Two phones join the same mess (B pastes A's shared message): ✅.
+- A change on one phone shows on the other in **0.33 s** (target 2 s),
+  including the 0.3 s send delay. A rename back: also 0.33 s.
+- A in airplane mode, both phones change things (including the same
+  member's name): when A's network is back, both phones agree after
+  **0.05 s**; the later rename wins, as decided (last write wins).
+- A member's manager-only change is refused by the server, undone on the
+  phone, and reported.
+
+**APK:** release **1,709,398 bytes (1.71 MB)**, up 87,312 bytes from
+1,622,086, for every Phase 2 screen, the sync engine and the generated JSON
+code. Under the 2 MB target. No new library.
+
+**Decisions along the way**
+- **Long poll instead of asking every 30 s** (ARCHITECTURE section 8.4):
+  seconds instead of half a minute, and no requests at all while the app is
+  in the back.
+- **Plain http stays allowed until Phase 7** (not removed in Phase 2 as the
+  Phase 0 log said): the phones must reach the server on your laptop. It's
+  now a switch in `local.properties` (`mealbook.allowHttp`, default true).
+- **Share link:** Phase 2 shares a text message with the code; a tappable
+  link needs our own domain (Android App Links), so it comes with the live
+  server in Phase 7.
+- **After a refusal the phone downloads the whole mess again** instead of
+  trying to undo one op: simple, and always right.
+- Codes are shown in two halves (`K7Q2-M9XA`); the Join screen reads the code
+  in either form, inside any message, in English or Bangla. (The two-phone
+  test found that a split code wasn't read: fixed, with tests.)
+- The app's default server address is `http://10.0.2.2:3002`: your Docker API
+  container, seen from the Android emulator. On a phone, type your laptop's
+  address on the sign-in screen.
+- Version **0.2.0** (code 2).
+
+**Left for later**
+- Meals (Phase 3) and money (Phase 4) ops change the phone's copy at once
+  only when their screens come; until then they aren't used by the app.
+- Real Google sign-in on the phone needs the **Web client ID** (not the
+  secret). Until then: test sign-in.
+- Waking a waiting long poll when the server shuts down (it ends by itself
+  within 25 s; `docker compose stop` waits 10 s and then stops it anyway).

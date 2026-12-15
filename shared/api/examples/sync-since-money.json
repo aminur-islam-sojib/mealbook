@@ -1,0 +1,573 @@
+{
+  "title": "Costs, deposits, duties, a meal type and the settings, in one page",
+  "request": {
+    "method": "GET",
+    "path": "/v1/messes/00000000-0000-4000-8000-000000000002/sync?since=47&limit=31",
+    "headers": {
+      "Authorization": "Bearer example-session-token-karim"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "changes": {
+        "activity": [
+          {
+            "id": "00000000-0000-4000-8000-000000000060",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000004",
+            "action": "ADD_COST",
+            "entity": "cost",
+            "entityId": "00000000-0000-4000-8000-000000000015",
+            "before": null,
+            "after": {
+              "day": 20827,
+              "kind": "BAZAR",
+              "note": "Fish, rice, oil",
+              "title": "Bazar",
+              "amount": 245050,
+              "status": "APPROVED",
+              "paidByMemberId": null,
+              "chargedMemberId": null
+            },
+            "at": 1799467200000,
+            "version": 49
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000061",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000004",
+            "action": "EDIT_COST",
+            "entity": "cost",
+            "entityId": "00000000-0000-4000-8000-000000000015",
+            "before": {
+              "day": 20827,
+              "kind": "BAZAR",
+              "note": "Fish, rice, oil",
+              "title": "Bazar",
+              "amount": 245050,
+              "status": "APPROVED",
+              "paidByMemberId": null,
+              "chargedMemberId": null
+            },
+            "after": {
+              "day": 20827,
+              "kind": "BAZAR",
+              "note": "Fish, rice, oil",
+              "title": "Bazar",
+              "amount": 254050,
+              "status": "APPROVED",
+              "paidByMemberId": null,
+              "chargedMemberId": null
+            },
+            "at": 1799467200000,
+            "version": 51
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000062",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000004",
+            "action": "ADD_COST",
+            "entity": "cost",
+            "entityId": "00000000-0000-4000-8000-000000000018",
+            "before": null,
+            "after": {
+              "day": 20827,
+              "kind": "BAZAR",
+              "note": "",
+              "title": "Mistake",
+              "amount": 1000,
+              "status": "APPROVED",
+              "paidByMemberId": null,
+              "chargedMemberId": null
+            },
+            "at": 1799467200000,
+            "version": 53
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000063",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000004",
+            "action": "DELETE_COST",
+            "entity": "cost",
+            "entityId": "00000000-0000-4000-8000-000000000018",
+            "before": {
+              "day": 20827,
+              "kind": "BAZAR",
+              "note": "",
+              "title": "Mistake",
+              "amount": 1000,
+              "status": "APPROVED",
+              "paidByMemberId": null,
+              "chargedMemberId": null
+            },
+            "after": null,
+            "at": 1799467200000,
+            "version": 55
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000064",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000004",
+            "action": "ADD_DEPOSIT",
+            "entity": "deposit",
+            "entityId": "00000000-0000-4000-8000-000000000020",
+            "before": null,
+            "after": {
+              "day": 20827,
+              "note": "",
+              "amount": 500000,
+              "method": "BKASH",
+              "status": "APPROVED",
+              "memberId": "00000000-0000-4000-8000-000000000008"
+            },
+            "at": 1799467200000,
+            "version": 57
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000065",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000004",
+            "action": "EDIT_DEPOSIT",
+            "entity": "deposit",
+            "entityId": "00000000-0000-4000-8000-000000000020",
+            "before": {
+              "day": 20827,
+              "note": "",
+              "amount": 500000,
+              "method": "BKASH",
+              "status": "APPROVED",
+              "memberId": "00000000-0000-4000-8000-000000000008"
+            },
+            "after": {
+              "day": 20827,
+              "note": "",
+              "amount": 500000,
+              "method": "NAGAD",
+              "status": "APPROVED",
+              "memberId": "00000000-0000-4000-8000-000000000008"
+            },
+            "at": 1799467200000,
+            "version": 59
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000066",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000004",
+            "action": "ADD_DEPOSIT",
+            "entity": "deposit",
+            "entityId": "00000000-0000-4000-8000-000000000023",
+            "before": null,
+            "after": {
+              "day": 20827,
+              "note": "",
+              "amount": 500000,
+              "method": "BKASH",
+              "status": "APPROVED",
+              "memberId": "00000000-0000-4000-8000-000000000008"
+            },
+            "at": 1799467200000,
+            "version": 61
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000067",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000004",
+            "action": "DELETE_DEPOSIT",
+            "entity": "deposit",
+            "entityId": "00000000-0000-4000-8000-000000000023",
+            "before": {
+              "day": 20827,
+              "note": "",
+              "amount": 500000,
+              "method": "BKASH",
+              "status": "APPROVED",
+              "memberId": "00000000-0000-4000-8000-000000000008"
+            },
+            "after": null,
+            "at": 1799467200000,
+            "version": 63
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000068",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000008",
+            "action": "ADD_COST",
+            "entity": "cost",
+            "entityId": "00000000-0000-4000-8000-000000000025",
+            "before": null,
+            "after": {
+              "day": 20827,
+              "kind": "BAZAR",
+              "note": "Vegetables",
+              "title": "Bazar",
+              "amount": 82000,
+              "status": "PENDING",
+              "paidByMemberId": "00000000-0000-4000-8000-000000000008",
+              "chargedMemberId": null
+            },
+            "at": 1799467200000,
+            "version": 65
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000069",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000004",
+            "action": "APPROVE",
+            "entity": "cost",
+            "entityId": "00000000-0000-4000-8000-000000000025",
+            "before": {
+              "status": "PENDING"
+            },
+            "after": {
+              "status": "APPROVED"
+            },
+            "at": 1799467200000,
+            "version": 67
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000070",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000008",
+            "action": "ADD_DEPOSIT",
+            "entity": "deposit",
+            "entityId": "00000000-0000-4000-8000-000000000027",
+            "before": null,
+            "after": {
+              "day": 20827,
+              "note": "I paid by bKash",
+              "amount": 300000,
+              "method": "BKASH",
+              "status": "PENDING",
+              "memberId": "00000000-0000-4000-8000-000000000008"
+            },
+            "at": 1799467200000,
+            "version": 69
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000071",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000004",
+            "action": "REJECT",
+            "entity": "deposit",
+            "entityId": "00000000-0000-4000-8000-000000000027",
+            "before": {
+              "status": "PENDING"
+            },
+            "after": {
+              "status": "REJECTED"
+            },
+            "at": 1799467200000,
+            "version": 71
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000072",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000004",
+            "action": "SET_DUTY",
+            "entity": "duty",
+            "entityId": null,
+            "before": null,
+            "after": {
+              "day": 20830,
+              "memberId": "00000000-0000-4000-8000-000000000008"
+            },
+            "at": 1799467200000,
+            "version": 73
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000073",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000004",
+            "action": "CLEAR_DUTY",
+            "entity": "duty",
+            "entityId": "00000000-0000-4000-8000-000000000074",
+            "before": {
+              "day": 20830,
+              "memberId": "00000000-0000-4000-8000-000000000008"
+            },
+            "after": null,
+            "at": 1799467200000,
+            "version": 75
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000075",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000004",
+            "action": "RENAME_MEMBER",
+            "entity": "member",
+            "entityId": "00000000-0000-4000-8000-000000000006",
+            "before": {
+              "name": "Tanvir"
+            },
+            "after": {
+              "name": "Tanvir Ahmed"
+            },
+            "at": 1799467200000,
+            "version": 77
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000076",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000004",
+            "action": "ADD_MEAL_TYPE",
+            "entity": "mealType",
+            "entityId": "00000000-0000-4000-8000-000000000032",
+            "before": null,
+            "after": {
+              "name": "Snacks",
+              "weight": 25,
+              "cutoffMinute": 900,
+              "cutoffDayOffset": 0
+            },
+            "at": 1799467200000,
+            "version": 83
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000077",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000004",
+            "action": "EDIT_MEAL_TYPE",
+            "entity": "mealType",
+            "entityId": "00000000-0000-4000-8000-000000000032",
+            "before": {
+              "name": "Snacks",
+              "sort": 3,
+              "active": true,
+              "weight": 25,
+              "cutoffMinute": 900,
+              "cutoffDayOffset": 0
+            },
+            "after": {
+              "name": "Snacks",
+              "sort": 3,
+              "active": false,
+              "weight": 25,
+              "cutoffMinute": 900,
+              "cutoffDayOffset": 0
+            },
+            "at": 1799467200000,
+            "version": 85
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000078",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "actorMemberId": "00000000-0000-4000-8000-000000000004",
+            "action": "EDIT_SETTINGS",
+            "entity": "mess",
+            "entityId": "00000000-0000-4000-8000-000000000002",
+            "before": {
+              "name": "Green Mess",
+              "sharedSplit": "EQUAL",
+              "monthStartDay": 1
+            },
+            "after": {
+              "name": "Green Mess",
+              "sharedSplit": "BY_DAYS",
+              "monthStartDay": 1
+            },
+            "at": 1799467200000,
+            "version": 87
+          }
+        ],
+        "costs": [
+          {
+            "id": "00000000-0000-4000-8000-000000000015",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "day": 20827,
+            "kind": "BAZAR",
+            "amount": 254050,
+            "title": "Bazar",
+            "note": "Fish, rice, oil",
+            "paidByMemberId": null,
+            "chargedMemberId": null,
+            "status": "APPROVED",
+            "createdBy": "00000000-0000-4000-8000-000000000004",
+            "createdAt": 1799467200000,
+            "version": 50,
+            "updatedAt": 1799467200000,
+            "updatedBy": "00000000-0000-4000-8000-000000000004",
+            "deleted": false
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000018",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "day": 20827,
+            "kind": "BAZAR",
+            "amount": 1000,
+            "title": "Mistake",
+            "note": "",
+            "paidByMemberId": null,
+            "chargedMemberId": null,
+            "status": "APPROVED",
+            "createdBy": "00000000-0000-4000-8000-000000000004",
+            "createdAt": 1799467200000,
+            "version": 54,
+            "updatedAt": 1799467200000,
+            "updatedBy": "00000000-0000-4000-8000-000000000004",
+            "deleted": true
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000025",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "day": 20827,
+            "kind": "BAZAR",
+            "amount": 82000,
+            "title": "Bazar",
+            "note": "Vegetables",
+            "paidByMemberId": "00000000-0000-4000-8000-000000000008",
+            "chargedMemberId": null,
+            "status": "APPROVED",
+            "createdBy": "00000000-0000-4000-8000-000000000008",
+            "createdAt": 1799467200000,
+            "version": 66,
+            "updatedAt": 1799467200000,
+            "updatedBy": "00000000-0000-4000-8000-000000000004",
+            "deleted": false
+          }
+        ],
+        "deposits": [
+          {
+            "id": "00000000-0000-4000-8000-000000000020",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "day": 20827,
+            "memberId": "00000000-0000-4000-8000-000000000008",
+            "amount": 500000,
+            "method": "NAGAD",
+            "note": "",
+            "status": "APPROVED",
+            "createdBy": "00000000-0000-4000-8000-000000000004",
+            "createdAt": 1799467200000,
+            "version": 58,
+            "updatedAt": 1799467200000,
+            "updatedBy": "00000000-0000-4000-8000-000000000004",
+            "deleted": false
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000023",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "day": 20827,
+            "memberId": "00000000-0000-4000-8000-000000000008",
+            "amount": 500000,
+            "method": "BKASH",
+            "note": "",
+            "status": "APPROVED",
+            "createdBy": "00000000-0000-4000-8000-000000000004",
+            "createdAt": 1799467200000,
+            "version": 62,
+            "updatedAt": 1799467200000,
+            "updatedBy": "00000000-0000-4000-8000-000000000004",
+            "deleted": true
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000027",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "day": 20827,
+            "memberId": "00000000-0000-4000-8000-000000000008",
+            "amount": 300000,
+            "method": "BKASH",
+            "note": "I paid by bKash",
+            "status": "REJECTED",
+            "createdBy": "00000000-0000-4000-8000-000000000008",
+            "createdAt": 1799467200000,
+            "version": 70,
+            "updatedAt": 1799467200000,
+            "updatedBy": "00000000-0000-4000-8000-000000000004",
+            "deleted": false
+          }
+        ],
+        "duties": [
+          {
+            "id": "00000000-0000-4000-8000-000000000074",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "day": 20830,
+            "memberId": "00000000-0000-4000-8000-000000000008",
+            "version": 74,
+            "updatedAt": 1799467200000,
+            "updatedBy": "00000000-0000-4000-8000-000000000004",
+            "deleted": true
+          }
+        ],
+        "mealDefaults": [
+          {
+            "id": "00000000-0000-4000-8000-000000000079",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "memberId": "00000000-0000-4000-8000-000000000003",
+            "mealTypeId": "00000000-0000-4000-8000-000000000032",
+            "qty": 1,
+            "version": 79,
+            "updatedAt": 1799467200000,
+            "updatedBy": "00000000-0000-4000-8000-000000000004",
+            "deleted": false
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000080",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "memberId": "00000000-0000-4000-8000-000000000008",
+            "mealTypeId": "00000000-0000-4000-8000-000000000032",
+            "qty": 1,
+            "version": 80,
+            "updatedAt": 1799467200000,
+            "updatedBy": "00000000-0000-4000-8000-000000000004",
+            "deleted": false
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000081",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "memberId": "00000000-0000-4000-8000-000000000004",
+            "mealTypeId": "00000000-0000-4000-8000-000000000032",
+            "qty": 1,
+            "version": 81,
+            "updatedAt": 1799467200000,
+            "updatedBy": "00000000-0000-4000-8000-000000000004",
+            "deleted": false
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000082",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "memberId": "00000000-0000-4000-8000-000000000006",
+            "mealTypeId": "00000000-0000-4000-8000-000000000032",
+            "qty": 1,
+            "version": 82,
+            "updatedAt": 1799467200000,
+            "updatedBy": "00000000-0000-4000-8000-000000000004",
+            "deleted": false
+          }
+        ],
+        "mealTypes": [
+          {
+            "id": "00000000-0000-4000-8000-000000000032",
+            "messId": "00000000-0000-4000-8000-000000000002",
+            "name": "Snacks",
+            "weight": 25,
+            "cutoffDayOffset": 0,
+            "cutoffMinute": 900,
+            "sort": 3,
+            "active": false,
+            "lockFromDay": 20827,
+            "version": 84,
+            "updatedAt": 1799467200000,
+            "updatedBy": "00000000-0000-4000-8000-000000000004",
+            "deleted": false
+          }
+        ],
+        "messes": [
+          {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "name": "Green Mess",
+            "sharedSplit": "BY_DAYS",
+            "monthStartDay": 1,
+            "createdAt": 1799467200000,
+            "version": 86,
+            "updatedAt": 1799467200000,
+            "updatedBy": "00000000-0000-4000-8000-000000000004",
+            "deleted": false
+          }
+        ]
+      },
+      "next": 87,
+      "hasMore": true,
+      "serverTime": 1799550000000
+    }
+  }
+}

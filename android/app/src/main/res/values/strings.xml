@@ -2,96 +2,243 @@
 <resources>
     <string name="app_name">MealBook</string>
     <string name="back">Back</string>
+    <string name="menu">Menu</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="cancel">Cancel</string>
+    <string name="change">Change</string>
+    <string name="done">Done</string>
+    <string name="add">Add</string>
+    <string name="remove">Remove</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="working">Working…</string>
+    <string name="try_again">Try again</string>
+    <string name="name">Name</string>
+    <string name="email">Email</string>
+    <string name="your_name">Your name</string>
+    <string name="your_name_note">Everyone in your messes sees this name.</string>
+    <string name="change_name">Change my name</string>
 
-    <!-- Phase 0 check screen -->
-    <string name="phase0_chip">Phase 0</string>
-    <string name="worked_example">November 2026 · worked example</string>
-    <string name="meal_rate">Meal rate</string>
-    <string name="meal_rate_note">Bazar %1$s ÷ %2$s meals</string>
-    <string name="bazar">Bazar</string>
-    <string name="shared_costs">Shared</string>
-    <string name="cash_in_hand">Cash in hand</string>
-    <string name="balances">Balances</string>
-    <string name="meals_count">%1$s meals</string>
-    <string name="gets_back">gets back</string>
-    <string name="must_pay">must pay</string>
-    <string name="balances_add_up">Balances add up to cash in hand</string>
-    <string name="balances_dont_add_up">Balances do not add up!</string>
-    <string name="spikes">Spikes</string>
-    <string name="s1_title">S1 · Google sign-in</string>
-    <string name="s1_note">Sign in on this phone and see the account</string>
-    <string name="s2_title">S2 · Server ping</string>
-    <string name="s2_note">Round trip to the server over Wi-Fi</string>
-    <string name="s3_title">S3 · Meal sheet 30 × 31</string>
-    <string name="s3_note">Scroll a full month for 30 members</string>
-    <string name="s4_title">S4 · App size</string>
-    <string name="s4_note">Target: under 2 MB</string>
-    <string name="size_value">%1$s MB</string>
-    <string name="theme_and_parts">Theme and parts</string>
-    <string name="theme_and_parts_note">Colours, buttons, tiles and text sizes</string>
-    <string name="change_theme">Change theme</string>
+    <!-- Dates and times -->
+    <string-array name="weekdays_short">
+        <item>Sat</item>
+        <item>Sun</item>
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+    </string-array>
+    <string-array name="months_short">
+        <item>Jan</item>
+        <item>Feb</item>
+        <item>Mar</item>
+        <item>Apr</item>
+        <item>May</item>
+        <item>Jun</item>
+        <item>Jul</item>
+        <item>Aug</item>
+        <item>Sep</item>
+        <item>Oct</item>
+        <item>Nov</item>
+        <item>Dec</item>
+    </string-array>
+    <!-- 1: part of day (used in Bangla), 2: hour, 3: minutes, 4: AM or PM -->
+    <string name="clock_time" formatted="true">%2$s:%3$s %4$s</string>
+    <string name="time_morning">morning</string>
+    <string name="time_noon">noon</string>
+    <string name="time_afternoon">afternoon</string>
+    <string name="time_evening">evening</string>
+    <string name="time_night">night</string>
+    <string name="cutoff_day_before">%1$s the day before</string>
+    <string name="just_now">just now</string>
+    <string name="minutes_ago">%1$s min ago</string>
+    <string name="hours_ago">%1$s h ago</string>
+
+    <!-- Roles -->
+    <string name="role_owner">Owner</string>
+    <string name="role_manager">Manager</string>
+    <string name="role_member">Member</string>
+
+    <!-- Sign in -->
+    <string name="signin_tagline">Meals and money for your mess, on every member\'s phone.</string>
+    <string name="signin_heading">Sign in</string>
+    <string name="signin_why">Your messes and their hisab follow your account, so a new phone has everything.</string>
+    <string name="signin_google">Sign in with Google</string>
+    <string name="signin_working">Signing in…</string>
+    <string name="signin_cancelled">Sign-in was cancelled.</string>
+    <string name="signin_no_account">No Google account on this phone, or the sign-in client doesn\'t match this app.</string>
+    <string name="signin_no_client">Google sign-in isn\'t set up in this build yet (docs/GOOGLE-SIGN-IN.md). Use test sign-in below.</string>
+    <string name="signin_expired">You were signed out. Sign in again with the same account: changes not sent yet are kept.</string>
+    <string name="test_signin">Test sign-in</string>
+    <string name="test_signin_note">Only works while the server runs with DEV_LOGIN on (your laptop). The same email is the same person on every phone.</string>
+    <string name="test_signin_button">Sign in for testing</string>
+    <string name="test_signin_show">Test sign-in</string>
+    <string name="server_url">Server address</string>
+    <string name="server_help">Your laptop\'s address on the same Wi-Fi, with the server\'s port, like http://192.168.0.10:3002</string>
+
+    <!-- Start, create, join -->
+    <string name="start_hello">Hello, %1$s</string>
+    <string name="start_note">Make a mess for your flat or home, or join one with the code a manager sent you.</string>
+    <string name="create_mess">Create a mess</string>
+    <string name="create_mess_note">You become its Owner and invite the others</string>
+    <string name="create_another_note">Another flat or home, with its own members</string>
+    <string name="join_mess">Join a mess</string>
+    <string name="join_mess_note">With the code someone sent you</string>
+    <string name="mess_name">Mess name</string>
+    <string name="mess_name_hint">Green House, 3rd floor</string>
+    <string name="meals_a_day">Meals a day</string>
+    <string name="preset_three">3 meals</string>
+    <string name="preset_two">2 meals</string>
+    <string name="preset_ramadan">Ramadan</string>
+    <string name="preset_three_note">Breakfast (half a meal), lunch and dinner.</string>
+    <string name="preset_two_note">Lunch and dinner.</string>
+    <string name="preset_ramadan_note">Iftar and sehri.</string>
+    <string name="meal_names">Meal names</string>
+    <string name="shared_split">Shared costs (gas, cook, internet)</string>
+    <string name="split_equal">Equal</string>
+    <string name="split_by_days">By days present</string>
+    <string name="split_equal_note">Everyone in the mess that month pays the same share.</string>
+    <string name="split_by_days_note">Someone away for half the month pays half a share.</string>
+    <string name="settings_later">You can change all of this later.</string>
+    <string name="create_mess_button">Create mess</string>
+    <string name="join_paste">Paste the message, or type the code</string>
+    <string name="join_help">The code is 8 letters and numbers, like K7Q2-M9XA.</string>
+    <string name="join_found">Code found: %1$s</string>
+    <string name="join_button">Join</string>
+    <string name="join_bad_code">This code is wrong or has expired. Ask for a new one.</string>
+
+    <!-- Home -->
+    <string name="home_welcome">%1$s</string>
+    <string name="synced_ago">Up to date · synced %1$s</string>
+    <string name="syncing">Syncing…</string>
+    <plurals name="changes_waiting">
+        <item quantity="one">%1$s change waiting to be sent</item>
+        <item quantity="other">%1$s changes waiting to be sent</item>
+    </plurals>
+    <string name="getting_mess">Getting the mess from the server…</string>
+    <string name="todays_meals">Today\'s meals</string>
+    <string name="meal_open_until">Can change until %1$s</string>
+    <string name="meal_locked">Locked for today</string>
+    <string name="meal_weight">%1$s meal</string>
+    <string name="meals_next_phase">Turning meals on and off comes in the next update.</string>
+    <string name="money_next_phase">Bazar, deposits and the month\'s hisab come after that.</string>
+    <string name="member_note">Managers add members, costs and deposits. You set your own meals.</string>
+    <string name="see_all">See all</string>
+    <string name="invite_someone">Invite someone</string>
+
+    <!-- Members -->
+    <string name="members">Members</string>
+    <string name="members_count">Members (%1$s)</string>
+    <string name="members_note">Roles, invites, people without the app</string>
+    <string name="members_left">Left the mess</string>
+    <string name="member">Member</string>
+    <string name="member_gone">This member isn\'t in the mess any more.</string>
+    <string name="you">You</string>
+    <string name="no_app">No app</string>
+    <string name="not_sent_yet">Not sent yet</string>
+    <string name="left_on">Left %1$s</string>
+    <string name="leaves_on">Leaves %1$s</string>
+    <string name="joins_on">Joins %1$s</string>
+    <string name="joined">Joined</string>
+    <string name="last_day">Last day</string>
+    <string name="uses_app">Uses the app</string>
+    <string name="member_pending">A change to this member is waiting to be sent.</string>
+    <string name="add_without_app">Add someone without the app</string>
+    <string name="add_without_app_note">For a member with no smartphone: a manager sets their meals and money. They can take over later with a claim code.</string>
+    <string name="their_name">Their name</string>
+    <string name="save_name">Save name</string>
+    <string name="claim_title">Give %1$s the app</string>
+    <string name="claim_title_short">Claim code</string>
+    <string name="claim_note">Whoever joins with this code becomes %1$s, with their meals and money so far. It works once.</string>
+    <string name="claim_button">Make a claim code</string>
+    <string name="owner_actions">Owner</string>
+    <string name="make_manager">Make Manager</string>
+    <string name="make_member">Make Member</string>
+    <string name="roles_need_app">Managers and the Owner must use the app.</string>
+    <string name="hand_over_owner">Hand over ownership</string>
+    <string name="hand_over">Hand over</string>
+    <string name="owner_confirm">%1$s becomes the Owner, and you become a Manager. Only the new Owner can undo this.</string>
+    <string name="remove_from_mess">Remove from the mess</string>
+    <string name="last_day_label">Their last day</string>
+    <string name="day_before">Day before</string>
+    <string name="day_after">Day after</string>
+    <string name="remove_note">%1$s\'s meals after this day are deleted. Their hisab up to it stays.</string>
+    <string name="leave_mess">Leave this mess</string>
+    <string name="leave">Leave</string>
+    <string name="leave_confirm">Leave %1$s today? Your hisab stays with the mess. This phone forgets the mess.</string>
+    <string name="owner_cannot_leave">To leave, hand over ownership to another member first.</string>
+
+    <!-- Invite -->
+    <string name="invite_title">Invite</string>
+    <string name="invite_making">Making a code…</string>
+    <string name="invite_code">Invite code</string>
+    <string name="invite_until">Works until %1$s</string>
+    <string name="invite_uses">%1$s people can join with it</string>
+    <string name="invite_one_use">works once</string>
+    <string name="share">Share</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="share_preview">The message</string>
+    <string name="share_text">Join our mess \"%1$s\" on MealBook.\nCode: %2$s (works until %3$s)\nInstall MealBook, sign in, tap Join a mess and paste this message.</string>
+    <string name="share_claim_text">You\'re in our mess \"%1$s\" on MealBook as %2$s.\nCode: %3$s (works once, until %4$s)\nInstall MealBook, sign in, tap Join a mess and paste this message. Your meals and money so far stay yours.</string>
+    <string name="invite_safety">Anyone with the code can join until it expires. Send it only to your mess.</string>
+
+    <!-- Menu and settings -->
+    <string name="you_are">You are %1$s</string>
+    <string name="my_membership">My membership</string>
+    <string name="my_membership_note">Joined day, leaving the mess</string>
+    <string name="my_messes">My messes</string>
+    <string name="sync">Sync</string>
+    <string name="last_synced">Last synced</string>
+    <string name="waiting_to_send">Waiting to be sent</string>
+    <string name="sync_now">Sync now</string>
+    <string name="settings">Settings</string>
+    <string name="settings_note">Theme, text size, server address</string>
+    <string name="signout">Sign out</string>
+    <string name="signout_confirm">Sign out? This phone forgets your messes until you sign in again.</string>
+    <plurals name="signout_unsent">
+        <item quantity="one">%1$s change is not sent yet. Signing out deletes it. Connect to the internet first to keep it.</item>
+        <item quantity="other">%1$s changes are not sent yet. Signing out deletes them. Connect to the internet first to keep them.</item>
+    </plurals>
+    <string name="version_note">MealBook 0.2.0 · Phase 2</string>
+    <string name="theme">Theme</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
-
-    <!-- Theme and parts -->
-    <string name="theme">Theme</string>
     <string name="text_size">Text size</string>
     <string name="text_small">Small</string>
     <string name="text_normal">Normal</string>
     <string name="text_large">Large</string>
     <string name="text_largest">Largest</string>
-    <string name="colours">Colours</string>
-    <string name="buttons">Buttons</string>
-    <string name="save">Save</string>
-    <string name="cancel">Cancel</string>
-    <string name="chips">Chips</string>
-    <string name="waiting_approval">Waiting approval</string>
-    <string name="december">December</string>
-    <string name="toggles">Toggles</string>
-    <string name="lunch_tomorrow">Lunch tomorrow</string>
-    <string name="dinner_tomorrow">Dinner tomorrow</string>
-    <string name="tiles">Tiles</string>
-    <string name="my_meals">My meals</string>
-    <string name="my_cost">My cost</string>
-    <string name="my_deposit">My deposit</string>
-    <string name="of_month">%1$s of the month</string>
 
-    <!-- S1 -->
-    <string name="signin_title">Google sign-in</string>
-    <string name="signin_button">Sign in with Google</string>
-    <string name="signin_no_client">No sign-in client ID yet. Add mealbook.googleWebClientId to local.properties and build again. See docs/GOOGLE-SIGN-IN.md.</string>
-    <string name="signin_working">Signing in…</string>
-    <string name="signin_ok">Signed in, %1$s ms</string>
-    <string name="signin_name">Name</string>
-    <string name="signin_email">Email</string>
-    <string name="signin_token">ID token</string>
-    <string name="signin_token_chars">%1$s characters</string>
-    <string name="signin_cancelled">Sign-in was cancelled</string>
-    <string name="signin_no_account">No Google account on this phone, or the client ID does not match this app\'s key.</string>
-    <string name="signin_failed">Sign-in failed: %1$s</string>
-    <string name="signout">Sign out</string>
-    <string name="signin_server_note">The server checks this token from Phase 1.</string>
+    <!-- Offline -->
+    <string name="offline_title">Offline</string>
+    <string name="unreachable_title">Can\'t reach the server</string>
+    <string name="offline_note">You can keep working. Changes are sent when it\'s back.</string>
+    <plurals name="offline_waiting">
+        <item quantity="one">%1$s change saved on this phone, sent when it\'s back.</item>
+        <item quantity="other">%1$s changes saved on this phone, sent when it\'s back.</item>
+    </plurals>
 
-    <!-- S2 -->
-    <string name="ping_title">Server ping</string>
-    <string name="server_url">Server address</string>
-    <string name="ping_button">Ping 5 times</string>
-    <string name="ping_working">Pinging…</string>
-    <string name="ping_try">Try %1$s: %2$s ms</string>
-    <string name="ping_failed">Try %1$s failed: %2$s</string>
-    <string name="ping_median">Middle time: %1$s ms</string>
-    <string name="ping_target">Target: under 2,000 ms</string>
-    <string name="ping_day_match">Server and phone agree on today\'s Dhaka date</string>
-    <string name="ping_day_mismatch">Server says day %1$s, phone says %2$s: check the clocks</string>
-    <string name="ping_help">Run the server on a laptop (npm start in server/), join the same Wi-Fi and type the laptop\'s address, like http://192.168.0.10:3000</string>
-
-    <!-- S3 -->
-    <string name="sheet_title">Meal sheet</string>
-    <string name="sheet_member">Member %1$s</string>
-    <string name="sheet_hint">Tap a cell: 0 → 1 → 2 meals. Scroll both ways.</string>
-    <string name="sheet_fps">%1$s fps · %2$s slow frames</string>
-    <string name="sheet_fps_idle">Scroll to measure</string>
-    <string name="sheet_total">Total</string>
-    <string name="sheet_cell">%1$s, day %2$s, %3$s meals</string>
+    <!-- Errors -->
+    <string name="change_refused">A change wasn\'t saved: %1$s</string>
+    <string name="no_longer_in_mess">You\'re no longer in %1$s.</string>
+    <string name="err_offline">No connection to the server. Check the internet (or the Wi-Fi and server address) and try again.</string>
+    <string name="err_forbidden">your role can\'t do that.</string>
+    <string name="err_not_found">it\'s no longer there.</string>
+    <string name="err_invalid">something in it isn\'t right.</string>
+    <string name="err_conflict">it clashes with a change someone else made.</string>
+    <string name="err_mess_full">this mess is full.</string>
+    <string name="err_owner_must_transfer">the Owner must hand over ownership first.</string>
+    <string name="err_needs_account">that person must use the app first.</string>
+    <string name="err_rate_limited">too many tries. Wait a minute.</string>
+    <string name="err_after_cutoff">it\'s past the meal\'s cutoff time.</string>
+    <string name="err_month_closed">that month is closed.</string>
+    <string name="err_out_of_range">that day is out of range.</string>
+    <string name="err_unauthorized">please sign in again.</string>
+    <string name="err_bad_address">the server address isn\'t right.</string>
+    <string name="err_bad_response">that address doesn\'t answer like a MealBook server.</string>
+    <string name="err_general">something went wrong on the server.</string>
 </resources>

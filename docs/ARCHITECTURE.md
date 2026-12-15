@@ -1,6 +1,6 @@
 # MealBook — Architecture
 
-Status: **Agreed** (14 Dec 2026). Phase 1 details added 15 Dec (section 17). App: MealBook (Kotlin). Server: NestJS. Database: PostgreSQL.
+Status: **Agreed** (14 Dec 2026). Phase 1 details added 15 Dec (section 17), Phase 2 details 15 Dec (section 18). App: MealBook (Kotlin). Server: NestJS. Database: PostgreSQL.
 The Android app follows DayBook's Kotlin app: small, few libraries, own
 components, money in paisa, tests for every piece of money logic. The one
 big difference is a small server, because a mess is shared by many phones.
@@ -280,8 +280,8 @@ The server works it out again when the month closes and writes `period_results`.
 | --- | --- | --- |
 | Sign in | Google → our server → `users` and `sessions` in **PostgreSQL** | Once per phone (needs internet) |
 | Make a change (meal, bazar, deposit…) | The phone's SQLite + the outbox | At once, online or offline; the screen updates in under 100 ms |
-| Upload | Outbox → `POST /ops` → **PostgreSQL** | In the background, in batches: a few seconds after the last change, every 30 s while the app is open, and as soon as the network comes back (`JobScheduler`, even if the app is closed) |
-| Download others' changes | **PostgreSQL** → `GET /sync` → the phone's SQLite | When the app opens, every 30 s while it's open, on pull-to-refresh |
+| Upload | Outbox → `POST /ops` → **PostgreSQL** | In the background, in batches: 0.3 s after the last change, before every pull, and as soon as the network comes back (`JobScheduler`, even if the app is closed) |
+| Download others' changes | **PostgreSQL** → `GET /sync` → the phone's SQLite | While the app is open, a long poll: the server answers as soon as anything changes (about a second), or after 20 s with nothing new; also on "Sync now" and when the app comes to the front |
 
 Offline for hours or days: every change waits safely in the outbox and goes
 up when the internet is back. Waiting items show a small "not sent yet"
@@ -319,23 +319,24 @@ reopening a month, and deleting the account.
 2. SyncEngine posts the waiting ops in order to `POST /v1/messes/{id}/ops`.
 3. `ApplyOpService` applies each op in its own database transaction and returns a result per op: `ok` with the new version, or `refused` with a reason.
 4. `op_id` makes resending safe: the server remembers applied ops in `applied_ops`.
-5. If an op is refused, the phone pulls fresh data and shows a snackbar, e.g. "Lunch on 12 Jan wasn't changed: after the cutoff".
+5. Answered ops (ok or refused) leave the outbox. If one was refused, the phone downloads that mess again in full and replaces its copy in one transaction (the ops still waiting are put back on top), so its copy can't keep a change the server never made. A snackbar says what happened, e.g. "A change wasn't saved: it's past the meal's cutoff time".
+6. A 401 means the session ended: the phone keeps its copy and its outbox and asks to sign in again; the same account picks up where it left off. A 404 means I'm no longer in that mess (removed, or I left on another phone): its copy and its waiting ops leave the phone.
 
 ### 8.3 Pulling
 
-1. `GET /v1/messes/{id}/sync?since=N` returns every row with `version > N`, at most 2,000 per page, plus `hasMore` (details in section 17).
-2. The phone applies a page in one SQLite transaction, saves the highest version as `N`, and `changes` goes up.
+1. `GET /v1/messes/{id}/sync?since=N` returns every row with `version > N`, at most 2,000 per page, plus `hasMore` (details in section 17). With `&wait=S` (1–25) and nothing new, the server holds the answer until another phone changes the mess or S seconds pass (a long poll, section 18).
+2. The phone applies a page in one SQLite transaction, saves the highest version as `N`, and `changes` goes up. A row older than the copy already on the phone is skipped (two pulls can overlap).
 3. Ops still waiting in the outbox are applied again on top, so an unsent toggle doesn't flicker back.
 
 ### 8.4 When it runs
 
-- When the app opens or comes back to the front
-- 2 seconds after the last local change, so changes made close together go up as one batch
-- On pull-to-refresh
-- Every 30 seconds while a mess screen is open
-- Through `JobScheduler` when the network comes back
+- **While the app is on screen:** a loop for the current mess: send the outbox, then a long poll (`wait=20`). Another phone's change reaches this one in about a second (measured: 0.33 s on the same machine, including the 0.3 s send delay). With no network or no answer it tries again after 1 s, 2 s, 4 s… up to 30 s, and at once when the network comes back.
+- **0.3 seconds after a local change**, so changes made close together go up as one batch.
+- **When the app comes to the front:** `GET /v1/me` as well, to see roles and messes changed elsewhere.
+- **"Sync now"** in the menu.
+- **Through `JobScheduler`** (any network) when changes are waiting and the app goes to the back or a send fails: it sends every mess's outbox, even with the app closed, and asks to run again later while anything is left.
 
-Push notifications (FCM) can later tell phones to pull at once, but v1 doesn't need them.
+The loop stops when the app goes to the back, so a phone in a pocket makes no requests. Push notifications (FCM) can later tell a closed app to pull, but v1 doesn't need them.
 
 ### 8.5 Conflicts
 
@@ -382,7 +383,7 @@ A busy month's first sync is under 100 KB gzipped. After that, each sync is a fe
 | POST | `/v1/messes` | Creates a mess (I become the Owner) | Signed in |
 | POST | `/v1/join` | Joins with a code | Signed in |
 | POST | `/v1/messes/{id}/invites` | Makes a code (optionally for claiming a member without the app) | Owner, Manager |
-| GET | `/v1/messes/{id}/sync?since=N` | Changes after version N | Members |
+| GET | `/v1/messes/{id}/sync?since=N&wait=S` | Changes after version N; with `wait` (1–25 s), waits for one when there's none yet | Members |
 | POST | `/v1/messes/{id}/ops` | Applies a list of ops; returns a result per op | Members (checked per op) |
 | POST | `/v1/messes/{id}/members/{m}/role` | Sets Manager or Member | Owner |
 | POST | `/v1/messes/{id}/owner` | Hands over ownership | Owner |
@@ -453,8 +454,8 @@ request and response example in `shared/api/examples/`:
   DayBook's text sizes.
 - Sync status:
   - a small "not sent yet" mark on waiting items;
-  - an "Offline" strip when there's no network;
-  - the time of the last sync in the menu.
+  - an "Offline" strip when there's no network, or "Can't reach the server" when there is a network but no answer, with the number of changes waiting;
+  - the time of the last sync on Home and in the menu.
 
 ## 13. Speed and size rules
 
@@ -614,3 +615,61 @@ N" never skips a row. Different messes don't wait for each other.
   1, 4 PM), 2 meals (Lunch, Dinner), Ramadan (Sehri 1, 10 PM the day before;
   Iftar 0.5, 2 PM; Dinner 1, 4 PM), with English or Bangla names (সকাল, দুপুর,
   রাত, সেহরি, ইফতার). All of it can be changed in settings.
+
+**Development database** (`server/docker-compose.dev.yml`; it also runs the
+API in a container on port 3002, with `DEV_LOGIN` on):
+
+- PostgreSQL 16 on `127.0.0.1:5434`, user `mealbook`, no password. Not 5432
+  or 5433, which other projects on the same laptop often use already.
+  `MEALBOOK_PG_PORT` moves it, and the server, the e2e tests and drizzle-kit
+  all follow (only when `DATABASE_URL` isn't set).
+- MealBook records its migrations in its own table,
+  `drizzle.mealbook_migrations`, not drizzle's default
+  `drizzle.__drizzle_migrations`, which another project's database may have.
+- On start the server refuses a database that already has tables but no
+  MealBook migration record (another project's database, reached by a wrong
+  `DATABASE_URL` or port), before writing anything to it.
+- The e2e tests drop and make only a database named `mealbook…test…`.
+
+## 18. App details decided in Phase 2
+
+- **Long poll, not polling every 30 s.** `GET /sync?since=N&wait=S` (S at
+  most 25) answers at once when something is new. Otherwise the request
+  waits on an in-process signal (`MessEvents`) that every write to the mess
+  raises after its transaction commits; the request listens before it reads,
+  so a write can't slip between. A write that changes nothing the phones copy
+  (an invite, say) doesn't end the wait. The wait holds no database
+  connection, and ends early if the phone hangs up. One server process is
+  enough for v1; with a second one, the signal would move to Postgres
+  `LISTEN/NOTIFY`.
+- **The phone's tables come from one list** (`core/.../api/SyncTables.kt`):
+  the SQLite tables, the columns a sync row fills, and a test that every row
+  in the sync examples has exactly those fields. The server and the phone
+  can't drift apart without a test failing.
+- **Kotlin API types** (`core/.../api/Api.kt`, `Ops.kt`) read every file in
+  `shared/api/examples` in a test, and write the requests back exactly.
+- **Ops change the phone's copy at once.** Phase 2 does this for the member
+  ops (`AddMemberWithoutApp`, `RenameMember`); the others join with their
+  screens in Phases 3 to 5. Until then an op only waits in the outbox and the
+  next sync brings the server's result.
+- **Online-only calls** (sign-in, create, join, invites, roles, ownership,
+  removing, leaving) are in `Account`; after each the phone pulls at once.
+- **The server's clock counts.** Each sync answer carries `serverTime`; the
+  phone keeps the difference and uses it for cutoffs and locks, so a phone
+  whose clock is wrong still shows the right lock.
+- **Another account signing in** on the same phone wipes the previous
+  account's copy and outbox first. The same account signing in again (after
+  its session ended) keeps both.
+- **Plain http stays allowed until Phase 7** (`usesCleartextTraffic`), so the
+  phones can reach the server on a laptop over Wi-Fi. It comes from
+  `mealbook.allowHttp` in `local.properties` (default `true`); Phase 7 puts
+  the server on https and sets it to `false` for release.
+- **Sharing an invite** sends a text message with the code (in two halves,
+  `K7Q2-M9XA`). The Join screen finds the code in whatever is pasted (the
+  whole message is fine). A tappable link needs our own domain for Android
+  App Links, so it comes in Phase 7 with the live server.
+- **Test sign-in** while the server runs with `DEV_LOGIN`: a name and an
+  email on the sign-in screen make `dev:<id>:<email>:<name>` (the id comes
+  from the email, so the same email is the same person on every phone).
+  Google sign-in shows once `mealbook.googleWebClientId` is set. The server
+  address can be changed on the sign-in screen and in Settings.

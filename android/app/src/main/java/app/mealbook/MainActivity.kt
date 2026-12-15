@@ -29,4 +29,14 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    override fun onStart() {
+        super.onStart()
+        (application as MealBookApp).setForeground(true)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        (application as MealBookApp).setForeground(false)
+    }
 }

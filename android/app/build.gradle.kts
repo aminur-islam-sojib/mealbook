@@ -12,7 +12,8 @@ val keystore = Properties().apply { if (keystoreFile.exists()) keystoreFile.inpu
 
 // Machine settings in local.properties (never committed). See docs/GOOGLE-SIGN-IN.md.
 //   mealbook.googleWebClientId=xxxx.apps.googleusercontent.com
-//   mealbook.serverUrl=http://192.168.0.10:3000
+//   mealbook.serverUrl=http://192.168.0.10:3002
+//   mealbook.allowHttp=true      (plain http to a laptop; false once the server is on https)
 val localFile = rootProject.file("local.properties")
 val local = Properties().apply { if (localFile.exists()) localFile.inputStream().use { load(it) } }
 
@@ -26,10 +27,11 @@ android {
         applicationId = "app.mealbook"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.0.1"
+        versionCode = 2
+        versionName = "0.2.0"
         resValue("string", "google_web_client_id", local.getProperty("mealbook.googleWebClientId", ""))
-        resValue("string", "default_server_url", local.getProperty("mealbook.serverUrl", "http://10.0.2.2:3000"))
+        resValue("string", "default_server_url", local.getProperty("mealbook.serverUrl", "http://10.0.2.2:3002"))
+        manifestPlaceholders["allowHttp"] = local.getProperty("mealbook.allowHttp", "true")
     }
 
     signingConfigs {
@@ -78,6 +80,15 @@ android {
 
     testOptions {
         unitTests.isIncludeAndroidResources = true
+        unitTests.all { test ->
+            // The server's recorded answers, so MealDbTest can load real sync pages.
+            val examples = rootProject.file("../shared/api/examples")
+            test.systemProperty("apiExamples", examples.absolutePath)
+            test.inputs.dir(examples)
+            // TwoPhonesE2eTest runs only when a server is given:
+            //   MEALBOOK_SERVER=http://127.0.0.1:3000 ./gradlew :app:testDebugUnitTest
+            System.getenv("MEALBOOK_SERVER")?.let { test.systemProperty("mealbook.server", it) }
+        }
     }
 
     packaging {

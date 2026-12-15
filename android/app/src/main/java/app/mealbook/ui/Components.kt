@@ -190,7 +190,16 @@ fun PillButton(
     }
 }
 
-enum class ChipLook { Filled, Pale, Gold }
+enum class ChipLook {
+    Filled,
+
+    /** On the mint hero card or the page background. */
+    Pale,
+
+    /** On a white card. */
+    Mint,
+    Gold,
+}
 
 /** A small 24 dp chip, e.g. "December" or "Waiting approval". */
 @Composable
@@ -199,6 +208,7 @@ fun Chip(label: String, look: ChipLook = ChipLook.Pale, onClick: (() -> Unit)? =
     val (bg, fg) = when (look) {
         ChipLook.Filled -> t.c.primary to t.c.onPrimary
         ChipLook.Pale -> t.c.card.copy(alpha = 0.7f) to t.c.primaryDark
+        ChipLook.Mint -> t.c.mintPale to t.c.primaryDark
         ChipLook.Gold -> t.c.gold to t.c.onGold
     }
     Box(

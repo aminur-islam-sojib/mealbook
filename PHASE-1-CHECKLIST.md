@@ -22,8 +22,8 @@ your answers to section 4 if you want anything changed.
 
 | Check | Result |
 | --- | --- |
-| Server rules: every shared fixture, 10,000 random months, config, ids, lock days | ✅ 362 tests, all pass |
-| Server end to end on a real PostgreSQL 16 | ✅ 204 tests, all pass |
+| Server rules: every shared fixture, 10,000 random months, config, ids, lock days | ✅ 365 tests, all pass |
+| Server end to end on a real PostgreSQL 16 | ✅ 206 tests, all pass |
 | …every op × every role (Owner, Manager, Member), allowed and refused; a refused op writes nothing | ✅ 96 cases: 32 situations × 3 roles |
 | …every endpoint × every role | ✅ 21 cases |
 | …two clients see each other's changes; paging gives every change exactly once | ✅ |
@@ -53,19 +53,26 @@ npm ci
 npm test
 ```
 
-- [ ] Ends with `Tests  362 passed (362)`.
+- [ ] Ends with `Tests  365 passed (365)`.
 
-Start PostgreSQL in Docker (it keeps running in the background):
+Start PostgreSQL in Docker (it keeps running in the background). Run this
+from `server/`, like every command here:
 
 ```bash
 docker compose -f docker-compose.dev.yml up -d
 ```
 
+- [ ] It ends with `Started` for postgres. MealBook's
+      database listens on port **5434**. If you see `address already in use`,
+      something else has 5434: pick another port with
+      `export MEALBOOK_PG_PORT=5435` and run every command below in that same
+      terminal. Don't go on to the tests until this step works.
+
 ```bash
 npm run test:e2e
 ```
 
-- [ ] Ends with `Tests  204 passed (204)` (takes about 30 seconds).
+- [ ] Ends with `Tests  206 passed (206)` (takes about 30 seconds).
 
 Run the server:
 
@@ -91,8 +98,8 @@ npm start
 - [ ] `http://localhost:3000/health` in a browser shows `{"ok":true,…}` with
       today's `dhakaToday`.
 
-Stop it with Ctrl+C. `docker compose -f docker-compose.dev.yml down` stops
-PostgreSQL (your data stays).
+Stop it with Ctrl+C. `docker compose -f docker-compose.dev.yml down`, run
+from `server/`, stops PostgreSQL (your data stays).
 
 ## 3. Look through (optional)
 

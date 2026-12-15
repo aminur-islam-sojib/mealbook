@@ -12,12 +12,14 @@ data class SettingsValues(
     val themeMode: String = "system",
     /** Multiplies every font size: 0.9 / 1 / 1.15 / 1.3 */
     val textScale: Double = 1.0,
-    /** Phase 0 spike S2: where the phone looks for the server. */
+    /** Where the phone finds the server, e.g. http://192.168.0.10:3002 for a laptop on Wi-Fi. */
     val serverUrl: String = "",
+    /** The mess Home shows; empty = the first of my messes. */
+    val currentMessId: String = "",
 )
 
-class Settings(context: Context, private val defaultServerUrl: String) {
-    private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+class Settings(context: Context, private val defaultServerUrl: String, prefsName: String = "settings") {
+    private val prefs = context.getSharedPreferences(prefsName, Context.MODE_PRIVATE)
     private val _values = MutableStateFlow(load())
     val values: StateFlow<SettingsValues> = _values.asStateFlow()
 
@@ -25,6 +27,7 @@ class Settings(context: Context, private val defaultServerUrl: String) {
         themeMode = prefs.getString("themeMode", null)?.takeIf { it in THEME_MODES } ?: "system",
         textScale = prefs.getFloat("textScale", 1f).toDouble().let { s -> TEXT_SCALES.minBy { Math.abs(it - s) } },
         serverUrl = prefs.getString("serverUrl", null) ?: defaultServerUrl,
+        currentMessId = prefs.getString("currentMessId", null) ?: "",
     )
 
     fun update(change: (SettingsValues) -> SettingsValues) {
@@ -33,6 +36,7 @@ class Settings(context: Context, private val defaultServerUrl: String) {
             putString("themeMode", v.themeMode)
             putFloat("textScale", v.textScale.toFloat())
             putString("serverUrl", v.serverUrl)
+            putString("currentMessId", v.currentMessId)
         }
         _values.value = v
     }

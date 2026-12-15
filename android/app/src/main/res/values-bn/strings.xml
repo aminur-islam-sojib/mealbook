@@ -2,91 +2,232 @@
 <resources>
     <string name="app_name">মিলবুক</string>
     <string name="back">ফিরে যান</string>
+    <string name="menu">মেনু</string>
+    <string name="save">সেভ করুন</string>
+    <string name="saved">সেভ হয়েছে</string>
+    <string name="cancel">বাতিল</string>
+    <string name="change">বদলান</string>
+    <string name="done">হয়ে গেছে</string>
+    <string name="add">যোগ করুন</string>
+    <string name="remove">বাদ দিন</string>
+    <string name="yes">হ্যাঁ</string>
+    <string name="no">না</string>
+    <string name="working">হচ্ছে…</string>
+    <string name="try_again">আবার চেষ্টা করুন</string>
+    <string name="name">নাম</string>
+    <string name="email">ইমেইল</string>
+    <string name="your_name">আপনার নাম</string>
+    <string name="your_name_note">আপনার সব মেসের সবাই এই নাম দেখবে।</string>
+    <string name="change_name">আমার নাম বদলান</string>
 
-    <string name="phase0_chip">ফেজ ০</string>
-    <string name="worked_example">নভেম্বর ২০২৬ · উদাহরণ</string>
-    <string name="meal_rate">মিল রেট</string>
-    <string name="meal_rate_note">বাজার %1$s ÷ %2$s মিল</string>
-    <string name="bazar">বাজার</string>
-    <string name="shared_costs">যৌথ খরচ</string>
-    <string name="cash_in_hand">হাতে আছে</string>
-    <string name="balances">ব্যালান্স</string>
-    <string name="meals_count">%1$s মিল</string>
-    <string name="gets_back">পাবে</string>
-    <string name="must_pay">দিবে</string>
-    <string name="balances_add_up">সব ব্যালান্স মিলে হাতের টাকার সমান</string>
-    <string name="balances_dont_add_up">ব্যালান্স মিলছে না!</string>
-    <string name="spikes">পরীক্ষা</string>
-    <string name="s1_title">S1 · গুগল সাইন-ইন</string>
-    <string name="s1_note">এই ফোনে সাইন ইন করে অ্যাকাউন্ট দেখুন</string>
-    <string name="s2_title">S2 · সার্ভার পিং</string>
-    <string name="s2_note">ওয়াই-ফাইতে সার্ভারে যাওয়া-আসার সময়</string>
-    <string name="s3_title">S3 · মিল শিট ৩০ × ৩১</string>
-    <string name="s3_note">৩০ জনের পুরো মাস স্ক্রল করুন</string>
-    <string name="s4_title">S4 · অ্যাপের সাইজ</string>
-    <string name="s4_note">লক্ষ্য: ২ MB-এর কম</string>
-    <string name="size_value">%1$s MB</string>
-    <string name="theme_and_parts">থিম ও অংশ</string>
-    <string name="theme_and_parts_note">রং, বাটন, টাইল ও লেখার সাইজ</string>
-    <string name="change_theme">থিম বদলান</string>
+    <string-array name="weekdays_short">
+        <item>শনি</item>
+        <item>রবি</item>
+        <item>সোম</item>
+        <item>মঙ্গল</item>
+        <item>বুধ</item>
+        <item>বৃহস্পতি</item>
+        <item>শুক্র</item>
+    </string-array>
+    <string-array name="months_short">
+        <item>জানু</item>
+        <item>ফেব্রু</item>
+        <item>মার্চ</item>
+        <item>এপ্রিল</item>
+        <item>মে</item>
+        <item>জুন</item>
+        <item>জুলাই</item>
+        <item>আগস্ট</item>
+        <item>সেপ্টে</item>
+        <item>অক্টো</item>
+        <item>নভে</item>
+        <item>ডিসে</item>
+    </string-array>
+    <string name="clock_time" formatted="true">%1$s %2$s:%3$s</string>
+    <string name="time_morning">সকাল</string>
+    <string name="time_noon">দুপুর</string>
+    <string name="time_afternoon">বিকাল</string>
+    <string name="time_evening">সন্ধ্যা</string>
+    <string name="time_night">রাত</string>
+    <string name="cutoff_day_before">আগের দিন %1$s</string>
+    <string name="just_now">এইমাত্র</string>
+    <string name="minutes_ago">%1$s মিনিট আগে</string>
+    <string name="hours_ago">%1$s ঘণ্টা আগে</string>
+
+    <string name="role_owner">মালিক</string>
+    <string name="role_manager">ম্যানেজার</string>
+    <string name="role_member">সদস্য</string>
+
+    <string name="signin_tagline">মেসের মিল আর টাকার হিসাব, প্রত্যেক সদস্যের ফোনে।</string>
+    <string name="signin_heading">সাইন ইন</string>
+    <string name="signin_why">আপনার মেস আর হিসাব আপনার অ্যাকাউন্টের সাথে থাকে, তাই নতুন ফোনেও সব পাবেন।</string>
+    <string name="signin_google">গুগল দিয়ে সাইন ইন</string>
+    <string name="signin_working">সাইন ইন হচ্ছে…</string>
+    <string name="signin_cancelled">সাইন-ইন বাতিল হয়েছে।</string>
+    <string name="signin_no_account">এই ফোনে গুগল অ্যাকাউন্ট নেই, অথবা সাইন-ইন ক্লায়েন্ট এই অ্যাপের সাথে মিলছে না।</string>
+    <string name="signin_no_client">এই বিল্ডে গুগল সাইন-ইন এখনো সেট করা হয়নি (docs/GOOGLE-SIGN-IN.md)। নিচের টেস্ট সাইন-ইন ব্যবহার করুন।</string>
+    <string name="signin_expired">আপনি সাইন আউট হয়ে গেছেন। একই অ্যাকাউন্টে আবার সাইন ইন করুন: যে পরিবর্তন এখনো পাঠানো হয়নি সেগুলো থেকে যাবে।</string>
+    <string name="test_signin">টেস্ট সাইন-ইন</string>
+    <string name="test_signin_note">শুধু সার্ভারে DEV_LOGIN চালু থাকলে কাজ করে (আপনার ল্যাপটপে)। একই ইমেইল মানে সব ফোনে একই মানুষ।</string>
+    <string name="test_signin_button">টেস্টের জন্য সাইন ইন</string>
+    <string name="test_signin_show">টেস্ট সাইন-ইন</string>
+    <string name="server_url">সার্ভারের ঠিকানা</string>
+    <string name="server_help">একই ওয়াই-ফাইতে আপনার ল্যাপটপের ঠিকানা, সার্ভারের পোর্টসহ, যেমন http://192.168.0.10:3002</string>
+
+    <string name="start_hello">আসসালামু আলাইকুম, %1$s</string>
+    <string name="start_note">আপনার মেস বা বাসার জন্য একটা মেস খুলুন, অথবা ম্যানেজারের পাঠানো কোড দিয়ে যোগ দিন।</string>
+    <string name="create_mess">মেস খুলুন</string>
+    <string name="create_mess_note">আপনি মালিক হবেন, আর বাকিদের আমন্ত্রণ জানাবেন</string>
+    <string name="create_another_note">আরেকটা মেস বা বাসা, আলাদা সদস্য নিয়ে</string>
+    <string name="join_mess">মেসে যোগ দিন</string>
+    <string name="join_mess_note">কারো পাঠানো কোড দিয়ে</string>
+    <string name="mess_name">মেসের নাম</string>
+    <string name="mess_name_hint">সবুজ ভবন, ৩য় তলা</string>
+    <string name="meals_a_day">দিনে কয় বেলা</string>
+    <string name="preset_three">৩ বেলা</string>
+    <string name="preset_two">২ বেলা</string>
+    <string name="preset_ramadan">রমজান</string>
+    <string name="preset_three_note">সকাল (আধা মিল), দুপুর আর রাত।</string>
+    <string name="preset_two_note">দুপুর আর রাত।</string>
+    <string name="preset_ramadan_note">ইফতার আর সেহরি।</string>
+    <string name="meal_names">বেলার নাম</string>
+    <string name="shared_split">যৌথ খরচ (গ্যাস, বুয়া, ইন্টারনেট)</string>
+    <string name="split_equal">সমান ভাগ</string>
+    <string name="split_by_days">উপস্থিত দিন অনুযায়ী</string>
+    <string name="split_equal_note">সেই মাসে মেসে থাকা সবাই সমান ভাগ দেবে।</string>
+    <string name="split_by_days_note">অর্ধেক মাস বাইরে থাকলে অর্ধেক ভাগ দেবে।</string>
+    <string name="settings_later">এগুলো সবই পরে বদলাতে পারবেন।</string>
+    <string name="create_mess_button">মেস খুলুন</string>
+    <string name="join_paste">মেসেজটা পেস্ট করুন, অথবা কোড লিখুন</string>
+    <string name="join_help">কোড ৮টা অক্ষর আর সংখ্যা, যেমন K7Q2-M9XA।</string>
+    <string name="join_found">কোড পাওয়া গেছে: %1$s</string>
+    <string name="join_button">যোগ দিন</string>
+    <string name="join_bad_code">কোডটা ভুল অথবা মেয়াদ শেষ। নতুন কোড চেয়ে নিন।</string>
+
+    <string name="home_welcome">%1$s</string>
+    <string name="synced_ago">সব হালনাগাদ · সিঙ্ক %1$s</string>
+    <string name="syncing">সিঙ্ক হচ্ছে…</string>
+    <plurals name="changes_waiting">
+        <item quantity="one">%1$sটা পরিবর্তন পাঠানোর অপেক্ষায়</item>
+        <item quantity="other">%1$sটা পরিবর্তন পাঠানোর অপেক্ষায়</item>
+    </plurals>
+    <string name="getting_mess">সার্ভার থেকে মেসের তথ্য আনা হচ্ছে…</string>
+    <string name="todays_meals">আজকের মিল</string>
+    <string name="meal_open_until">%1$s পর্যন্ত বদলানো যাবে</string>
+    <string name="meal_locked">আজকের জন্য বন্ধ</string>
+    <string name="meal_weight">%1$s মিল</string>
+    <string name="meals_next_phase">মিল চালু-বন্ধ করা আসছে পরের আপডেটে।</string>
+    <string name="money_next_phase">বাজার, জমা আর মাসের হিসাব আসবে তার পরে।</string>
+    <string name="member_note">ম্যানেজার সদস্য, খরচ আর জমা যোগ করেন। আপনি নিজের মিল ঠিক করবেন।</string>
+    <string name="see_all">সবাইকে দেখুন</string>
+    <string name="invite_someone">কাউকে আমন্ত্রণ জানান</string>
+
+    <string name="members">সদস্য</string>
+    <string name="members_count">সদস্য (%1$s)</string>
+    <string name="members_note">ভূমিকা, আমন্ত্রণ, অ্যাপ ছাড়া সদস্য</string>
+    <string name="members_left">মেস ছেড়ে গেছেন</string>
+    <string name="member">সদস্য</string>
+    <string name="member_gone">এই সদস্য আর মেসে নেই।</string>
+    <string name="you">আপনি</string>
+    <string name="no_app">অ্যাপ নেই</string>
+    <string name="not_sent_yet">এখনো পাঠানো হয়নি</string>
+    <string name="left_on">ছেড়েছেন %1$s</string>
+    <string name="leaves_on">ছাড়বেন %1$s</string>
+    <string name="joins_on">যোগ দেবেন %1$s</string>
+    <string name="joined">যোগ দিয়েছেন</string>
+    <string name="last_day">শেষ দিন</string>
+    <string name="uses_app">অ্যাপ ব্যবহার করেন</string>
+    <string name="member_pending">এই সদস্যের একটা পরিবর্তন পাঠানোর অপেক্ষায় আছে।</string>
+    <string name="add_without_app">অ্যাপ ছাড়া কাউকে যোগ করুন</string>
+    <string name="add_without_app_note">যার স্মার্টফোন নেই তার জন্য: ম্যানেজার তার মিল আর টাকা ঠিক করবেন। পরে দাবির কোড দিয়ে সে নিজে নিতে পারবে।</string>
+    <string name="their_name">তার নাম</string>
+    <string name="save_name">নাম সেভ করুন</string>
+    <string name="claim_title">%1$s-কে অ্যাপ দিন</string>
+    <string name="claim_title_short">দাবির কোড</string>
+    <string name="claim_note">এই কোড দিয়ে যে যোগ দেবে সে-ই %1$s হবে, এখন পর্যন্ত মিল আর টাকাসহ। কোডটা একবারই চলবে।</string>
+    <string name="claim_button">দাবির কোড বানান</string>
+    <string name="owner_actions">মালিক</string>
+    <string name="make_manager">ম্যানেজার বানান</string>
+    <string name="make_member">সদস্য বানান</string>
+    <string name="roles_need_app">ম্যানেজার আর মালিককে অ্যাপ ব্যবহার করতে হবে।</string>
+    <string name="hand_over_owner">মালিকানা দিয়ে দিন</string>
+    <string name="hand_over">দিয়ে দিন</string>
+    <string name="owner_confirm">%1$s মালিক হবেন, আর আপনি ম্যানেজার হবেন। শুধু নতুন মালিকই এটা ফেরাতে পারবেন।</string>
+    <string name="remove_from_mess">মেস থেকে বাদ দিন</string>
+    <string name="last_day_label">তার শেষ দিন</string>
+    <string name="day_before">আগের দিন</string>
+    <string name="day_after">পরের দিন</string>
+    <string name="remove_note">এই দিনের পরের %1$s-এর মিল মুছে যাবে। এই দিন পর্যন্ত হিসাব থাকবে।</string>
+    <string name="leave_mess">এই মেস ছেড়ে দিন</string>
+    <string name="leave">ছেড়ে দিন</string>
+    <string name="leave_confirm">আজ %1$s ছেড়ে দেবেন? আপনার হিসাব মেসেই থাকবে। এই ফোন মেসটা ভুলে যাবে।</string>
+    <string name="owner_cannot_leave">ছাড়তে চাইলে আগে অন্য সদস্যকে মালিকানা দিন।</string>
+
+    <string name="invite_title">আমন্ত্রণ</string>
+    <string name="invite_making">কোড বানানো হচ্ছে…</string>
+    <string name="invite_code">আমন্ত্রণ কোড</string>
+    <string name="invite_until">%1$s পর্যন্ত চলবে</string>
+    <string name="invite_uses">%1$s জন এটা দিয়ে যোগ দিতে পারবে</string>
+    <string name="invite_one_use">একবারই চলবে</string>
+    <string name="share">শেয়ার করুন</string>
+    <string name="copy">কপি করুন</string>
+    <string name="copied">কপি হয়েছে</string>
+    <string name="share_preview">মেসেজটা</string>
+    <string name="share_text">মিলবুকে আমাদের মেস \"%1$s\"-এ যোগ দিন।\nকোড: %2$s (%3$s পর্যন্ত চলবে)\nমিলবুক ইনস্টল করে সাইন ইন করুন, \"মেসে যোগ দিন\" চাপুন আর এই মেসেজটা পেস্ট করুন।</string>
+    <string name="share_claim_text">মিলবুকে আমাদের মেস \"%1$s\"-এ আপনি %2$s।\nকোড: %3$s (একবারই চলবে, %4$s পর্যন্ত)\nমিলবুক ইনস্টল করে সাইন ইন করুন, \"মেসে যোগ দিন\" চাপুন আর এই মেসেজটা পেস্ট করুন। এখন পর্যন্ত আপনার মিল আর টাকা আপনারই থাকবে।</string>
+    <string name="invite_safety">মেয়াদ শেষ হওয়ার আগে কোড যার কাছে আছে সে-ই যোগ দিতে পারবে। শুধু মেসের লোকদেরই পাঠান।</string>
+
+    <string name="you_are">আপনি %1$s</string>
+    <string name="my_membership">আমার সদস্যপদ</string>
+    <string name="my_membership_note">যোগ দেওয়ার দিন, মেস ছাড়া</string>
+    <string name="my_messes">আমার মেস</string>
+    <string name="sync">সিঙ্ক</string>
+    <string name="last_synced">শেষ সিঙ্ক</string>
+    <string name="waiting_to_send">পাঠানোর অপেক্ষায়</string>
+    <string name="sync_now">এখনই সিঙ্ক করুন</string>
+    <string name="settings">সেটিংস</string>
+    <string name="settings_note">থিম, লেখার সাইজ, সার্ভারের ঠিকানা</string>
+    <string name="signout">সাইন আউট</string>
+    <string name="signout_confirm">সাইন আউট করবেন? আবার সাইন ইন না করা পর্যন্ত এই ফোন আপনার মেসগুলো ভুলে যাবে।</string>
+    <plurals name="signout_unsent">
+        <item quantity="one">%1$sটা পরিবর্তন এখনো পাঠানো হয়নি। সাইন আউট করলে সেটা মুছে যাবে। রাখতে চাইলে আগে ইন্টারনেটে যুক্ত হোন।</item>
+        <item quantity="other">%1$sটা পরিবর্তন এখনো পাঠানো হয়নি। সাইন আউট করলে সেগুলো মুছে যাবে। রাখতে চাইলে আগে ইন্টারনেটে যুক্ত হোন।</item>
+    </plurals>
+    <string name="version_note">মিলবুক ০.২.০ · ফেজ ২</string>
+    <string name="theme">থিম</string>
     <string name="theme_system">সিস্টেম</string>
     <string name="theme_light">লাইট</string>
     <string name="theme_dark">ডার্ক</string>
-
-    <string name="theme">থিম</string>
     <string name="text_size">লেখার সাইজ</string>
     <string name="text_small">ছোট</string>
     <string name="text_normal">স্বাভাবিক</string>
     <string name="text_large">বড়</string>
     <string name="text_largest">সবচেয়ে বড়</string>
-    <string name="colours">রং</string>
-    <string name="buttons">বাটন</string>
-    <string name="save">সেভ করুন</string>
-    <string name="cancel">বাতিল</string>
-    <string name="chips">চিপ</string>
-    <string name="waiting_approval">অনুমোদনের অপেক্ষায়</string>
-    <string name="december">ডিসেম্বর</string>
-    <string name="toggles">টগল</string>
-    <string name="lunch_tomorrow">কাল দুপুরের মিল</string>
-    <string name="dinner_tomorrow">কাল রাতের মিল</string>
-    <string name="tiles">টাইল</string>
-    <string name="my_meals">আমার মিল</string>
-    <string name="my_cost">আমার খরচ</string>
-    <string name="my_deposit">আমার জমা</string>
-    <string name="of_month">মাসের %1$s</string>
 
-    <string name="signin_title">গুগল সাইন-ইন</string>
-    <string name="signin_button">গুগল দিয়ে সাইন ইন</string>
-    <string name="signin_no_client">এখনো সাইন-ইন ক্লায়েন্ট আইডি নেই। local.properties-এ mealbook.googleWebClientId যোগ করে আবার বিল্ড করুন। docs/GOOGLE-SIGN-IN.md দেখুন।</string>
-    <string name="signin_working">সাইন ইন হচ্ছে…</string>
-    <string name="signin_ok">সাইন ইন হয়েছে, %1$s ms</string>
-    <string name="signin_name">নাম</string>
-    <string name="signin_email">ইমেইল</string>
-    <string name="signin_token">আইডি টোকেন</string>
-    <string name="signin_token_chars">%1$s অক্ষর</string>
-    <string name="signin_cancelled">সাইন-ইন বাতিল হয়েছে</string>
-    <string name="signin_no_account">এই ফোনে কোনো গুগল অ্যাকাউন্ট নেই, অথবা ক্লায়েন্ট আইডি এই অ্যাপের কী-এর সাথে মিলছে না।</string>
-    <string name="signin_failed">সাইন-ইন হয়নি: %1$s</string>
-    <string name="signout">সাইন আউট</string>
-    <string name="signin_server_note">ফেজ ১ থেকে সার্ভার এই টোকেন যাচাই করবে।</string>
+    <string name="offline_title">অফলাইন</string>
+    <string name="unreachable_title">সার্ভারে পৌঁছানো যাচ্ছে না</string>
+    <string name="offline_note">কাজ চালিয়ে যান। সংযোগ ফিরলে পরিবর্তন পাঠানো হবে।</string>
+    <plurals name="offline_waiting">
+        <item quantity="one">%1$sটা পরিবর্তন এই ফোনে রাখা আছে, সংযোগ ফিরলে পাঠানো হবে।</item>
+        <item quantity="other">%1$sটা পরিবর্তন এই ফোনে রাখা আছে, সংযোগ ফিরলে পাঠানো হবে।</item>
+    </plurals>
 
-    <string name="ping_title">সার্ভার পিং</string>
-    <string name="server_url">সার্ভারের ঠিকানা</string>
-    <string name="ping_button">৫ বার পিং করুন</string>
-    <string name="ping_working">পিং হচ্ছে…</string>
-    <string name="ping_try">চেষ্টা %1$s: %2$s ms</string>
-    <string name="ping_failed">চেষ্টা %1$s হয়নি: %2$s</string>
-    <string name="ping_median">মাঝের সময়: %1$s ms</string>
-    <string name="ping_target">লক্ষ্য: ২,০০০ ms-এর কম</string>
-    <string name="ping_day_match">সার্ভার আর ফোনে আজকের ঢাকার তারিখ মিলেছে</string>
-    <string name="ping_day_mismatch">সার্ভার বলছে দিন %1$s, ফোন বলছে %2$s: ঘড়ি দেখুন</string>
-    <string name="ping_help">ল্যাপটপে সার্ভার চালান (server/ ফোল্ডারে npm start), একই ওয়াই-ফাইতে থাকুন আর ল্যাপটপের ঠিকানা লিখুন, যেমন http://192.168.0.10:3000</string>
-
-    <string name="sheet_title">মিল শিট</string>
-    <string name="sheet_member">সদস্য %1$s</string>
-    <string name="sheet_hint">ঘরে চাপুন: ০ → ১ → ২ মিল। দুই দিকেই স্ক্রল করুন।</string>
-    <string name="sheet_fps">%1$s fps · %2$s ধীর ফ্রেম</string>
-    <string name="sheet_fps_idle">মাপতে স্ক্রল করুন</string>
-    <string name="sheet_total">মোট</string>
-    <string name="sheet_cell">%1$s, %2$s তারিখ, %3$s মিল</string>
+    <string name="change_refused">একটা পরিবর্তন সেভ হয়নি: %1$s</string>
+    <string name="no_longer_in_mess">আপনি আর %1$s-এ নেই।</string>
+    <string name="err_offline">সার্ভারের সাথে সংযোগ নেই। ইন্টারনেট (বা ওয়াই-ফাই আর সার্ভারের ঠিকানা) দেখে আবার চেষ্টা করুন।</string>
+    <string name="err_forbidden">আপনার ভূমিকায় এটা করা যায় না।</string>
+    <string name="err_not_found">এটা আর নেই।</string>
+    <string name="err_invalid">এতে কিছু একটা ঠিক নেই।</string>
+    <string name="err_conflict">অন্য কারো করা পরিবর্তনের সাথে মিলছে না।</string>
+    <string name="err_mess_full">এই মেস ভরে গেছে।</string>
+    <string name="err_owner_must_transfer">আগে মালিকানা দিয়ে দিতে হবে।</string>
+    <string name="err_needs_account">তাকে আগে অ্যাপ ব্যবহার করতে হবে।</string>
+    <string name="err_rate_limited">অনেকবার চেষ্টা হয়েছে। এক মিনিট অপেক্ষা করুন।</string>
+    <string name="err_after_cutoff">এই বেলার সময় পার হয়ে গেছে।</string>
+    <string name="err_month_closed">ওই মাসের হিসাব বন্ধ।</string>
+    <string name="err_out_of_range">ওই দিনটা সীমার বাইরে।</string>
+    <string name="err_unauthorized">আবার সাইন ইন করুন।</string>
+    <string name="err_bad_address">সার্ভারের ঠিকানা ঠিক নেই।</string>
+    <string name="err_bad_response">ওই ঠিকানা মিলবুক সার্ভারের মতো উত্তর দিচ্ছে না।</string>
+    <string name="err_general">সার্ভারে কিছু একটা সমস্যা হয়েছে।</string>
 </resources>

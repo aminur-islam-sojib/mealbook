@@ -2,9 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- To show "Offline" and to send waiting changes when the network comes back. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-    <!-- usesCleartextTraffic: Phase 0 only, so the phone can ping a laptop on Wi-Fi over
-         plain http. Remove it in Phase 2, when the server is on https. -->
+    <!-- usesCleartextTraffic: plain http, so the phone can reach the server on a laptop over
+         Wi-Fi while we build (Phases 0 to 6). It comes from mealbook.allowHttp in
+         local.properties (default true). Phase 7 puts the server on https and turns it off. -->
     <application
         android:name=".MealBookApp"
         android:allowBackup="false"
@@ -13,7 +16,7 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.MealBook"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="${allowHttp}">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -23,5 +26,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Sends changes made offline once the network is back, even with the app closed. -->
+        <service
+            android:name=".sync.SyncJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
     </application>
 </manifest>
